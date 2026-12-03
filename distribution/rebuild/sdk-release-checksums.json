@@ -1,0 +1,19 @@
+{
+  "scope": "Read-only public originals obtained separately under the Dopame SDK license",
+  "0.1.3": {
+    "upstreamManifest": "https://pkgs.dopame.ai/acdev/0.1.3/SHA256SUMS",
+    "files": {
+      "acdev-0.1.3.tar.gz": "f821f72e41a969c69b6e9db0e1d9561de06a2d09f2882eef3da1d710738ad24b",
+      "acdevrt-x86_64-unknown-linux-gnu.tar.zst": "ba3323e4f8f31115d72b3fa0e4e0ddb55f136a933bc122e049214b8b297956ec",
+      "acdevtools-x86_64-unknown-linux-gnu.tar.zst": "9363ddd6f981e0a236d533a480b5b4bd3f537abdb4071cb7ecab0fcf06c2d63c"
+    }
+  },
+  "1.2.3": {
+    "upstreamManifest": "https://pkgs.dopame.ai/acdev/1.2.3/SHA256SUMS",
+    "files": {
+      "acdev-1.2.3.tar.gz": "113b023c52e14beabc30b454eb36089bdcb7a271da359e3c2fcf5061c17dd249",
+      "acdevrt-x86_64-unknown-linux-gnu.tar.zst": "20b0490e03aba26afe5dd98297f0c5ccfa6d7d3e80cadd770e0647ae55812a88",
+      "acdevtools-x86_64-unknown-linux-gnu.tar.zst": "1dd720c48457f8169f222c11c4a490f50984b39bf3bd38b82bd9906bf0c062c4"
+    }
+  }
+}

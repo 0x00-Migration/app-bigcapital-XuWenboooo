@@ -1,0 +1,93 @@
+{
+  "libatomic.so.1": {
+    "sourcePackage": "gcc-14",
+    "sourceVersion": "14.2.0-4ubuntu2~24.04.1",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/gcc-14/14.2.0-4ubuntu2~24.04.1",
+    "bundledSources": "distribution/mysql-bundled-library-sources.tar"
+  },
+  "libcap.so.2": {
+    "sourcePackage": "libcap2",
+    "sourceVersion": "1:2.66-5ubuntu2.4",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/libcap2/1:2.66-5ubuntu2.4",
+    "bundledSources": "distribution/rebuild/redis-sources/redis-native-library-sources.tar.gz",
+    "descriptor": "libcap2_2.66-5ubuntu2.4.dsc"
+  },
+  "libcrypto.so.3": {
+    "sourcePackage": "openssl",
+    "sourceVersion": "3.0.13-0ubuntu3.16",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/openssl/3.0.13-0ubuntu3.16",
+    "bundledSources": "distribution/mysql-bundled-library-sources.tar"
+  },
+  "libgcc_s.so.1": {
+    "sourcePackage": "gcc-14",
+    "sourceVersion": "14.2.0-4ubuntu2~24.04.1",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/gcc-14/14.2.0-4ubuntu2~24.04.1",
+    "bundledSources": "distribution/mysql-bundled-library-sources.tar"
+  },
+  "libgcrypt.so.20": {
+    "sourcePackage": "libgcrypt20",
+    "sourceVersion": "1.10.3-2ubuntu0.2",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/libgcrypt20/1.10.3-2ubuntu0.2",
+    "bundledSources": "distribution/rebuild/redis-sources/redis-native-library-sources.tar.gz",
+    "descriptor": "libgcrypt20_1.10.3-2ubuntu0.2.dsc"
+  },
+  "libgpg-error.so.0": {
+    "sourcePackage": "libgpg-error",
+    "sourceVersion": "1.47-3build2.1",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/libgpg-error/1.47-3build2.1",
+    "bundledSources": "distribution/rebuild/redis-sources/redis-native-library-sources.tar.gz",
+    "descriptor": "libgpg-error_1.47-3build2.1.dsc"
+  },
+  "libjemalloc.so.2": {
+    "sourcePackage": "jemalloc",
+    "sourceVersion": "5.3.0-2build1",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/jemalloc/5.3.0-2build1",
+    "bundledSources": "distribution/rebuild/redis-sources/redis-native-library-sources.tar.gz",
+    "descriptor": "jemalloc_5.3.0-2build1.dsc"
+  },
+  "liblz4.so.1": {
+    "sourcePackage": "lz4",
+    "sourceVersion": "1.9.4-1build1.1",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/lz4/1.9.4-1build1.1",
+    "bundledSources": "distribution/mysql-bundled-library-sources.tar"
+  },
+  "liblzf.so.1": {
+    "sourcePackage": "liblzf",
+    "sourceVersion": "3.6-4",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/liblzf/3.6-4",
+    "bundledSources": "distribution/rebuild/redis-sources/redis-native-library-sources.tar.gz",
+    "descriptor": "liblzf_3.6-4.dsc"
+  },
+  "liblzma.so.5": {
+    "sourcePackage": "xz-utils",
+    "sourceVersion": "5.6.1+really5.4.5-1ubuntu0.4",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/xz-utils/5.6.1+really5.4.5-1ubuntu0.4",
+    "bundledSources": "distribution/rebuild/redis-sources/redis-native-library-sources.tar.gz",
+    "descriptor": "xz-utils_5.6.1+really5.4.5-1ubuntu0.4.dsc"
+  },
+  "libssl.so.3": {
+    "sourcePackage": "openssl",
+    "sourceVersion": "3.0.13-0ubuntu3.16",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/openssl/3.0.13-0ubuntu3.16",
+    "bundledSources": "distribution/mysql-bundled-library-sources.tar"
+  },
+  "libstdc++.so.6": {
+    "sourcePackage": "gcc-14",
+    "sourceVersion": "14.2.0-4ubuntu2~24.04.1",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/gcc-14/14.2.0-4ubuntu2~24.04.1",
+    "bundledSources": "distribution/mysql-bundled-library-sources.tar"
+  },
+  "libsystemd.so.0": {
+    "sourcePackage": "systemd",
+    "sourceVersion": "255.4-1ubuntu8.18",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/systemd/255.4-1ubuntu8.18",
+    "bundledSources": "distribution/rebuild/redis-sources/redis-native-library-sources.tar.gz",
+    "descriptor": "systemd_255.4-1ubuntu8.18.dsc"
+  },
+  "libzstd.so.1": {
+    "sourcePackage": "libzstd",
+    "sourceVersion": "1.5.5+dfsg2-2build1.1",
+    "sourcePublication": "https://launchpad.net/ubuntu/+source/libzstd/1.5.5+dfsg2-2build1.1",
+    "bundledSources": "distribution/mysql-bundled-library-sources.tar"
+  }
+}

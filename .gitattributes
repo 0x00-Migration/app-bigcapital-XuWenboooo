@@ -1,0 +1,8 @@
+# The build lock verifies the bytes of these inputs on every checkout.
+/build-input-parts/** -text
+/distribution/** -text
+/pdf-line/** -text
+/upstream-*.tar.gz -text
+
+/.github/workflows/*.yml text eol=lf
+/scripts/*.sh text eol=lf

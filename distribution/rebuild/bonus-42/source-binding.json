@@ -1,0 +1,17 @@
+{
+  "source": {
+    "file": "distribution/rebuild/bonus-42/corresponding-bonus-safe-table-hover.tar.gz",
+    "sha256": "45b00572f97ec6926063dcc5dd79c27d1f1665add5749efb7d9e31f2c307e08c",
+    "bytes": 10439010,
+    "provenance": "41 source with scoped dashboard table hover compatibility."
+  },
+  "recipe": {
+    "file": "distribution/rebuild/bonus-42/assembly-recipe.tar.gz",
+    "sha256": "4ce8a7a313ad81dc929cc9dc09aee98d66b821873ce21858da3746f628f56e32",
+    "bytes": 118279,
+    "provenance": "41 assembly recipe with the real dashboard table behavior documented."
+  },
+  "previousSourceSha256": "29509a9d35a8995dc2185e2223b4c47b1992ab1573fab9aaf9178150fcb5c13a",
+  "previousArchiveSha256": "3ba506336d19dfa9d4454d70ba1544fe3da613f104e49ef1bed6a5cc3364df45",
+  "change": "packages/webapp/src/components/Datatable/blueprintTable.ts"
+}

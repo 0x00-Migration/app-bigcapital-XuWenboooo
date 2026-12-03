@@ -1,0 +1,66 @@
+{
+  "libreoffice_24.2.7-0ubuntu0.24.04.7.dsc": {
+    "status": "OBTAINED",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice_24.2.7-0ubuntu0.24.04.7.dsc",
+    "bytes": 26996,
+    "sha256": "e278e495d67c114859f4c47adf56c9f226f87b1ef4e894253d555430413a7f69",
+    "publishedSourceParts": [
+      {
+        "file": "libreoffice_24.2.7.orig-helpcontent2.tar.xz",
+        "sha256": "2a3d3c959f15a792302f8828850db9167827d9c283d38e5ba777657533d6d449",
+        "bytes": 165548208,
+        "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice_24.2.7.orig-helpcontent2.tar.xz"
+      },
+      {
+        "file": "libreoffice_24.2.7.orig-tarballs.tar.xz",
+        "sha256": "2ba8c4e19884f2f1b7c81f872b4a07a1318b5265ae01ba2102579647c1d7d421",
+        "bytes": 213487760,
+        "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice_24.2.7.orig-tarballs.tar.xz"
+      },
+      {
+        "file": "libreoffice_24.2.7.orig-translations.tar.xz",
+        "sha256": "6e1220c0f7391dc2fceed4aef2702ee05b14d6bdb3a0ee767be52bfb36863666",
+        "bytes": 222584892,
+        "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice_24.2.7.orig-translations.tar.xz"
+      },
+      {
+        "file": "libreoffice_24.2.7.orig-yaru.tar.xz",
+        "sha256": "54f87a95463fee10a22faf57ab228414e39bf9304e71a50255533bb98fa86b67",
+        "bytes": 19874368,
+        "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice_24.2.7.orig-yaru.tar.xz"
+      },
+      {
+        "file": "libreoffice_24.2.7.orig.tar.xz",
+        "sha256": "f5e9b12cedea211d60fb7cce21bed80483c43321d81977dc76e01fedca4310e5",
+        "bytes": 279885536,
+        "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice_24.2.7.orig.tar.xz"
+      },
+      {
+        "file": "libreoffice_24.2.7.orig.tar.xz.asc",
+        "sha256": "aa0334b6ea5f4642f1b00f326a4591a38ab34c8f4fc99c221b97a0e6daba081b",
+        "bytes": 833,
+        "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice_24.2.7.orig.tar.xz.asc"
+      },
+      {
+        "file": "libreoffice_24.2.7-0ubuntu0.24.04.7.debian.tar.xz",
+        "sha256": "447ca3def37fd9609eb8bb659f2d79781e1277d930049765867caa7652ebc772",
+        "bytes": 2436700,
+        "url": "https://archive.ubuntu.com/ubuntu/pool/main/libr/libreoffice/libreoffice_24.2.7-0ubuntu0.24.04.7.debian.tar.xz"
+      }
+    ]
+  },
+  "chromium-141.0.7390.37-source.json": {
+    "status": "OBTAINED",
+    "url": "https://api.github.com/repos/chromium/chromium/git/ref/tags/141.0.7390.37",
+    "bytes": 404,
+    "sha256": "0feac5a1fd1b62c19f42262cefa7478b32f33480ea7f625509afd24c1a3e769b",
+    "commit": "9f043f63b0e5b728c8d09f3e3ddfc1681a4bd58e",
+    "exactSourceRepository": "https://github.com/chromium/chromium/tree/9f043f63b0e5b728c8d09f3e3ddfc1681a4bd58e"
+  },
+  "unoconverter-v0.0.1.tar.gz": {
+    "status": "OBTAINED",
+    "url": "https://codeload.github.com/gotenberg/unoconverter/tar.gz/refs/tags/v0.0.1",
+    "bytes": 17323,
+    "sha256": "ed8ed3dc1476f1ade751b81b159efab0d7ab2e688e08843ae821ebd8b8228c90"
+  }
+}

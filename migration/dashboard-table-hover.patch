@@ -1,0 +1,12 @@
+--- a/packages/webapp/src/components/Datatable/blueprintTable.ts
++++ b/packages/webapp/src/components/Datatable/blueprintTable.ts
+@@ -17,7 +17,8 @@
+   rowHeight: compact ? 40 : 48,
+   rowSelectionColumnWidth: 42,
+   enableCopyOnSelect: true,
+-  enableRowHover: true,
++  // Dopame Stylo can panic on the generated relational hover selector.
++  enableRowHover: false,
+   enableCellHover: true,
+ });
+ 

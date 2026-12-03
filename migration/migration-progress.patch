@@ -1,0 +1,118 @@
+--- a/desktop-line/app/backend/server.mjs
++++ b/desktop-line/app/backend/server.mjs
+@@ -89,7 +89,7 @@
+   return registerProcess(name, Bun.spawn(argv, { stdin: 'ignore', stdout: 'inherit', stderr: 'inherit', ...options }));
+ }
+ 
+-async function command(name, argv, { input, timeout = deadline, idleTimeout, ...options } = {}) {
++async function command(name, argv, { input, timeout = deadline, idleTimeout, observeProgress, ...options } = {}) {
+   const child = spawn(name, argv, { stdout: 'pipe', stderr: 'pipe', ...options, stdin: input === undefined ? 'ignore' : 'pipe' });
+   if (input !== undefined) {
+     child.stdin.write(input);
+@@ -107,10 +107,12 @@
+   }
+   const timer = setTimeout(() => terminate(`exceeded ${timeout / 1000}s`), timeout);
+   const stopWatching = idleTimeout ? watchFirstInitialization(child, idleTimeout, terminate) : undefined;
++  const stopObserving = observeProgress?.(terminate);
+   const [code, out, error] = await Promise.all([child.exited, stdout, stderr]).finally(() => {
+     clearTimeout(timer);
+     clearTimeout(force);
+     stopWatching?.();
++    stopObserving?.();
+   });
+   if (timeoutReason) throw new Error(`${name} ${timeoutReason}: ${error.slice(-2000)}`);
+   if (code !== 0) throw new Error(`${name} exited with status ${code}: ${error.slice(-2000)}`);
+@@ -144,6 +146,36 @@
+   }
+   timer = setTimeout(sample, 15_000);
+   return () => { closed = true; clearTimeout(timer); };
++}
++
++function watchAccountingMigrations(readCount, terminate) {
++  const idleLimit = 360_000;
++  let lastCount = 0;
++  let lastProgress = performance.now();
++  let closed = false;
++  let timer;
++  async function sample() {
++    const observed = (await readCount().catch(() => '')).trim();
++    if (closed) return;
++    if (/^\d+$/.test(observed)) {
++      const count = Number(observed);
++      if (count > lastCount) {
++        lastCount = count;
++        lastProgress = performance.now();
++      }
++      startupPhase = `Applying migrations to the accounting database… ${count} applied.`;
++    }
++    if (performance.now() - lastProgress >= idleLimit) {
++      terminate('made no new migration progress for 360s');
++      return;
++    }
++    timer = setTimeout(sample, 15_000);
++  }
++  timer = setTimeout(sample, 15_000);
++  return () => {
++    closed = true;
++    clearTimeout(timer);
++  };
+ }
+ 
+ async function poll(name, live, test, timeout = deadline) {
+@@ -370,31 +402,10 @@
+   const readMigrationCount = () => command('mysql-migration-count', [...dbRoot, '-NBe',
+     'SELECT COUNT(*) FROM bigcapital_system.knex_migrations'], { env: mysqlEnv, timeout: 10_000 });
+   startupPhase = 'Applying the accounting database migrations…';
+-  let migrations;
+-  let trackingMigrations = true;
+-  let readingMigrationCount = false;
+-  const progressTimer = setInterval(async () => {
+-    if (!trackingMigrations || readingMigrationCount) return;
+-    readingMigrationCount = true;
+-    try {
+-      const count = (await readMigrationCount()).trim();
+-      if (trackingMigrations && /^\d+$/.test(count)) {
+-        startupPhase = 'Applying migrations to the accounting database… ' + count + ' applied.';
+-      }
+-    } catch {
+-      // The migration ledger is unavailable until the bootstrap creates it.
+-    } finally {
+-      readingMigrationCount = false;
+-    }
+-  }, 15_000);
+-  try {
+-    migrations = await command('bigcapital-migrations',
+-      [process.execPath, '--smol', inPayload(manifest.nest.cli), 'system:migrate:latest'],
+-      { cwd: nest, env: nestEnv, timeout: 900_000 });
+-  } finally {
+-    trackingMigrations = false;
+-    clearInterval(progressTimer);
+-  }
++  const migrations = await command('bigcapital-migrations',
++    [process.execPath, '--smol', inPayload(manifest.nest.cli), 'system:migrate:latest'],
++    { cwd: nest, env: nestEnv, timeout: 2_700_000,
++      observeProgress: (terminate) => watchAccountingMigrations(readMigrationCount, terminate) });
+   const applied = await readMigrationCount();
+   expect(/^\d+$/.test(applied.trim()), 'MySQL migration ledger did not return a count');
+   systemMigrations = Number(applied.trim());
+--- a/desktop-line/desktop-entry.js
++++ b/desktop-line/desktop-entry.js
+@@ -4,6 +4,7 @@
+   const status = document.createElement('p');
+   status.setAttribute('role', 'status');
+   status.textContent = 'Starting Bigcapital…';
++  document.querySelector('noscript')?.remove();
+   document.body.prepend(status);
+ 
+   // A completed form or menu action unmounts its controls. Release the document's
+--- a/desktop-line/PACKAGE-README.md
++++ b/desktop-line/PACKAGE-README.md
+@@ -14,6 +14,8 @@
+ 此候选提供下列账务操作、发票核查工作台和四项官方 actions 声明。用 `SOURCE.json` 确认本版本的对应源码归档，再打开归档内的 `bigcapital-source/dopame-build/ACCEPTANCE.md` 查看扩展界面的逐项操作和验法。
+ 
+ 若安装后 Dopame 的「应用」搜索没有显示 **Bigcapital**，从左上角选择 **Dopame → 注销…**，确认 **注销**，重新登录同一账号，再从「应用」搜索 **Bigcapital**。该操作会启动新的桌面会话，已经安装的包无需再安装。
++
++首次启动会显示已应用的系统迁移数量。只要数量仍有增长，应用会继续等待。连续 6 分钟没有新增记录，或系统迁移总计超过 45 分钟时，启动会报告错误。
+ 
+ ## 用一张 100 元发票走完整流程
+ 

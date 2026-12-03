@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+runtime=$(CDPATH= cd "$(dirname "$0")" && pwd)
+office="$runtime/../office/usr/lib"
+glibc="$runtime/../../mysql-runtime-libs"
+program=$1
+shift
+exec "$glibc/ld-linux-x86-64.so.2" --inhibit-cache \
+    --library-path "$runtime/glibc-compat:$(dirname "$program"):$office/libreoffice/program:$office/x86_64-linux-gnu:$glibc" \
+    "$program" "$@"

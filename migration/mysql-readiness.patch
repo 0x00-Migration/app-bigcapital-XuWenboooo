@@ -1,0 +1,62 @@
+--- a/desktop-line/app/backend/server.mjs
++++ b/desktop-line/app/backend/server.mjs
+@@ -178,13 +178,13 @@
+   };
+ }
+ 
+-async function poll(name, live, test, timeout = deadline) {
++async function poll(name, live, test, timeout = deadline, retryMs = 250) {
+   const end = Date.now() + timeout;
+   while (Date.now() < end) {
+     wasStopped();
+     if (live && live.exitCode !== null) throw new Error(`${name} exited before readiness`);
+     if (await test().catch(() => false)) return;
+-    await Bun.sleep(250);
++    await Bun.sleep(retryMs);
+   }
+   throw new Error(`${name} did not become ready`);
+ }
+@@ -346,8 +346,31 @@
+     { mode: 0o600, flag: 'wx' });
+   const redis = spawn('redis', [...redisLoader, redisServer, redisConfiguration], { cwd: redisState, env: redisEnv });
+   const dbRoot = [...mysqlLoader, mysql, '--no-defaults', '--user=root', `--socket=${mysqlSocket}`];
++  const mysqlStarted = performance.now();
++  let lastMysqlProbeError;
++  const mysqlReady = poll('MySQL', database, async () => {
++    const elapsed = Math.floor((performance.now() - mysqlStarted) / 1000);
++    startupPhase = `Waiting for the local MySQL service… ${elapsed} s elapsed.`;
++    try {
++      const value = await command('mysql-probe', [...dbRoot, '-NBe', 'SELECT 1'],
++        { env: mysqlEnv, timeout: 8000 });
++      if (value.trim() === '1') {
++        console.info(JSON.stringify({ event: 'bigcapital.mysql.ready', elapsedSeconds: elapsed }));
++        return true;
++      }
++      lastMysqlProbeError = 'MySQL returned an unexpected readiness value.';
++    } catch (error) {
++      lastMysqlProbeError = String(error.message).slice(0, 600);
++    }
++    return false;
++  }, 480_000, 1000).catch((error) => {
++    console.error(JSON.stringify({ event: 'bigcapital.mysql.readiness_failed',
++      elapsedSeconds: Math.floor((performance.now() - mysqlStarted) / 1000),
++      reason: error.message, lastProbeError: lastMysqlProbeError }));
++    throw error;
++  });
+   await Promise.all([
+-    poll('MySQL', database, () => command('mysql-probe', [...dbRoot, '-NBe', 'SELECT 1'], { env: mysqlEnv, timeout: 2000 }).then((line) => line.trim() === '1')),
++    mysqlReady,
+     poll('Redis', redis, () => command('redis-probe', [...redisLoader, redisCli, '-h', loopback, '-p', String(redisPort), 'PING'],
+       { env: redisEnv, timeout: 2000 }).then((line) => line.trim() === 'PONG')),
+   ]);
+--- a/desktop-line/PACKAGE-README.md
++++ b/desktop-line/PACKAGE-README.md
+@@ -15,7 +15,7 @@
+ 
+ 若安装后 Dopame 的「应用」搜索没有显示 **Bigcapital**，从左上角选择 **Dopame → 注销…**，确认 **注销**，重新登录同一账号，再从「应用」搜索 **Bigcapital**。该操作会启动新的桌面会话，已经安装的包无需再安装。
+ 
+-首次启动会显示已应用的系统迁移数量。只要数量仍有增长，应用会继续等待。连续 6 分钟没有新增记录，或系统迁移总计超过 45 分钟时，启动会报告错误。
++本地 MySQL 接收查询前，启动页会显示实际等待秒数。该步骤等待上限为约 8 分钟。首次启动会显示已应用的系统迁移数量。只要数量仍有增长，应用会继续等待。连续 6 分钟没有新增记录，或系统迁移总计超过 45 分钟时，启动会报告错误。
+ 
+ ## 用一张 100 元发票走完整流程
+ 

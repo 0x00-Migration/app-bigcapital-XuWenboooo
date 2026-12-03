@@ -1,0 +1,69 @@
+--- a/runtime/start-pdf.ts
++++ b/runtime/start-pdf.ts
+@@ -25,7 +25,6 @@
+   const port = settings.port ?? 0;
+   const engine = required(join(base, 'runtime', `gotenberg-${flavor}`));
+   required(join(base, 'chromium', 'chrome-linux', 'headless_shell'));
+-  const portable = !existsSync('/lib64/ld-linux-x86-64.so.2');
+   const officeRoot = join(base, 'office', 'usr');
+   const officeProgram = join(officeRoot, 'lib', 'libreoffice', 'program');
+   await mkdir(work, { mode: 0o700, recursive: true });
+@@ -50,12 +49,10 @@
+   };
+   delete env.FONTCONFIG_FILE;
+   if (flavor === 'full') {
+-    const libraries = join(officeRoot, 'lib', 'x86_64-linux-gnu');
+     Object.assign(env, {
+       LIBREOFFICE_BIN_PATH: required(join(base, 'runtime', 'run-libreoffice')),
+       UNOCONVERTER_BIN_PATH: required(join(base, 'runtime', 'run-unoconverter')),
+-      QPDF_BIN_PATH: portable ? required(join(base, 'runtime', 'run-qpdf')) : required(join(officeRoot, 'bin', 'qpdf')),
+-      LD_LIBRARY_PATH: [officeProgram, libraries, process.env.LD_LIBRARY_PATH].filter(Boolean).join(':'),
++      QPDF_BIN_PATH: required(join(base, 'runtime', 'run-qpdf')),
+       PYTHONPATH: [officeProgram, join(officeRoot, 'lib', 'python3', 'dist-packages')].join(':'),
+       SAL_USE_VCLPLUGIN: 'svp',
+       UNO_PATH: officeProgram,
+@@ -67,10 +64,8 @@
+     });
+   }
+   // Native helper shells must start with the host's own libraries.
+-  if (portable) {
+-    delete env.LD_LIBRARY_PATH;
+-    delete env.LD_PRELOAD;
+-  }
++  delete env.LD_LIBRARY_PATH;
++  delete env.LD_PRELOAD;
+   const allow = ['file:///' + temp.replace(/^\/+/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/'];
+   if (settings.documentsOrigin) {
+     const documents = new URL(settings.documentsOrigin);
+--- a/runtime/run-libreoffice
++++ b/runtime/run-libreoffice
+@@ -1,10 +1,14 @@
+ #!/bin/sh
+ set -eu
+ runtime=$(CDPATH= cd "$(dirname "$0")" && pwd)
++office="$runtime/../office/usr/lib"
++program="$office/libreoffice/program"
+ export BIGCAPITAL_LANGTAG_DATA="$runtime/../office/usr/share/liblangtag"
+-if [ ! -e /lib64/ld-linux-x86-64.so.2 ]; then
+-  BIGCAPITAL_NATIVE_PRELOAD="$runtime/liblangtag-relocate.so" \
+-    exec "$runtime/run-native" "$runtime/../office/usr/lib/libreoffice/program/soffice.bin" "$@"
++export SAL_ENABLE_FILE_LOCKING=1
++if [ -e /lib64/ld-linux-x86-64.so.2 ]; then
++    export LD_PRELOAD="$runtime/liblangtag-relocate.so"
++    export LD_LIBRARY_PATH="$program:$office/x86_64-linux-gnu"
++    exec "$program/oosplash" "$@"
+ fi
+-export LD_PRELOAD="$runtime/liblangtag-relocate.so${LD_PRELOAD:+:$LD_PRELOAD}"
+-exec "$runtime/../office/usr/lib/libreoffice/program/soffice" "$@"
++export BIGCAPITAL_NATIVE_PRELOAD="$runtime/liblangtag-relocate.so"
++exec "$runtime/run-native" "$program/soffice.bin" "$@"
+--- a/runtime/run-unoconverter
++++ b/runtime/run-unoconverter
+@@ -7,6 +7,7 @@
+   if [ ! -e /lib64/ld-linux-x86-64.so.2 ]; then
+     exec "$runtime/run-native" "$python" "$runtime/unoconverter" "$@"
+   fi
++  export LD_LIBRARY_PATH="$runtime/../office/usr/lib/libreoffice/program:$runtime/../office/usr/lib/x86_64-linux-gnu"
+   exec "$python" "$runtime/unoconverter" "$@"
+ fi
+ exec python3 "$runtime/unoconverter" "$@"

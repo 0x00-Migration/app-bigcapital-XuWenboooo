@@ -1,0 +1,82 @@
+--- a/packages/webapp/src/dopame-accounting/AuditPanel.jsx
++++ b/packages/webapp/src/dopame-accounting/AuditPanel.jsx
+@@ -45,6 +45,24 @@
+   return <button type="button" {...props} disabled={disabled} style={disabled ? { ...buttonStyle, opacity: 0.65 } : buttonStyle} />;
+ }
+ 
++function AuditFileControl({kind, label, accept, file, onSelect, busy, run}) {
++  if (typeof globalThis.showOpenFilePicker !== 'function') {
++    return <label>{label} <input type="file" accept={accept} disabled={busy}
++      onChange={event => onSelect(event.target.files[0] ?? null)}/></label>;
++  }
++  return <div>
++    <AuditButton disabled={busy} data-testid={`invoice-audit-select-${kind}`} onClick={() => run(async () => {
++      try {
++        const [handle] = await globalThis.showOpenFilePicker();
++        if (handle) onSelect(await handle.getFile());
++      } catch (error) {
++        if (error?.name !== 'AbortError') throw error;
++      }
++    })}>{label}</AuditButton>
++    <output data-testid={`invoice-audit-file-${kind}`}>{file?.name ?? '未选择文件'}</output>
++  </div>;
++}
++
+ const money=(cents,currency)=>new Intl.NumberFormat(undefined,{style:'currency',currency}).format(cents/100);
+ function Table({headings, rows}) {
+   return <table style={tableStyle}>
+@@ -56,6 +74,8 @@
+ function Audit({invoiceId, organization, token}) {
+   const [trace,setTrace]=useState(null);
+   const [pdf,setPdf]=useState(null);
++  const [pdfFile,setPdfFile]=useState(null);
++  const [snapshotFile,setSnapshotFile]=useState(null);
+   const [cutoff,setCutoff]=useState('');
+   const [cutoffError,setCutoffError]=useState('');
+   const cutoffHelpId=useId();
+@@ -66,7 +86,6 @@
+   const [message,setMessage]=useState('');
+   const [busy,setBusy]=useState(false);
+   const working=useRef(false);
+-  const pdfInput=useRef(null), snapshotInput=useRef(null);
+   async function run(operation) {
+     if (working.current) return;
+     working.current=true;setBusy(true);setMessage('');
+@@ -108,9 +127,10 @@
+       <Table headings={['报表','科目','本位币余额']} rows={[...trace.period.balanceSheet.map(a=>['资产负债表',a.name,a.amount]),
+         ...trace.period.profitLoss.map(a=>['利润表',a.name,a.amount])]}/>
+       <h4>核对外部 PDF</h4>
+-      <label>发票 PDF <input ref={pdfInput} type="file" accept="application/pdf,.pdf" onChange={()=>setPdf(null)}/></label>
++      <AuditFileControl kind="pdf" label="选择发票 PDF" accept="application/pdf,.pdf" file={pdfFile} busy={busy}
++        run={run} onSelect={file => { setPdfFile(file); setPdf(null); }}/>
+       <AuditButton disabled={busy} onClick={()=>run(async()=>{
+-        const file=pdfInput.current.files[0];const fresh=await refresh();setPdf(await readPdf(file,fresh));
++        const fresh=await refresh();setPdf(await readPdf(pdfFile,fresh));
+       })}>核对发票号、客户与总额</AuditButton>
+       {pdf && <><p role="status">{pdf.matched?'三项一致':'请核对差异'} · {pdf.file} · SHA-256 {pdf.sha256}</p>
+         <Table headings={['项目','账簿','PDF 提取值','结论']} rows={Object.entries(pdf.fields).map(([key,f])=>[
+@@ -138,7 +158,7 @@
+         <AuditButton disabled={busy || !lastPayment} onClick={() => changeCutoff(lastPayment.date)}>用最近收款日</AuditButton>
+         <AuditButton type="submit" disabled={busy}>计算当日应收</AuditButton>
+       </form>
+-      {history && <><p role="status">{history.cutoff} 未收 {money(history.outstanding,trace.currency)}，逾期 {history.overdueDays} 天</p>
++      {history && <><p role="status" data-testid="invoice-audit-cutoff-result">{history.cutoff} 未收 {money(history.outstanding,trace.currency)}，逾期 {history.overdueDays} 天</p>
+         <Table headings={['日期','收款编号','分配金额','收款后未收']} rows={history.rows.map(r=>[r.date,r.receipt,money(r.paid,trace.currency),money(r.outstanding,trace.currency)])}/></>}
+       <h4>封账基准</h4>
+       <AuditButton disabled={busy} onClick={()=>run(async()=>{
+@@ -146,11 +166,11 @@
+         const fresh = await refresh();
+         await write(new Blob([JSON.stringify(baseline(fresh),null,2)],{type:'application/json'}));
+       })}>保存当前发票的基准</AuditButton>
+-      <label>先前的基准 <input type="file" ref={snapshotInput} accept=".json,application/json" onChange={()=>setChanges(null)}/></label>
++      <AuditFileControl kind="baseline" label="选择先前的基准" accept=".json,application/json" file={snapshotFile}
++        busy={busy} run={run} onSelect={file => { setSnapshotFile(file); setChanges(null); }}/>
+       <AuditButton disabled={busy} onClick={()=>run(async()=>{
+-        const file=snapshotInput.current.files[0];
+-        if (!file || file.size>4*1024*1024) throw new Error('请选择 4 MiB 以内的基准文件');
+-        const saved=JSON.parse(await file.text());
++        if (!snapshotFile || snapshotFile.size>4*1024*1024) throw new Error('请选择 4 MiB 以内的基准文件');
++        const saved=JSON.parse(await snapshotFile.text());
+         setChanges(compare(saved,await refresh()));
+       })}>核查封账后变更</AuditButton>
+       {changes && <><p role="status">{changes.length?'发现 '+changes.length+' 个变更字段':'本票与基准一致'}</p>

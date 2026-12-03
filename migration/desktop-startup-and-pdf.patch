@@ -1,0 +1,54 @@
+--- a/desktop-line/app/backend/server.mjs
++++ b/desktop-line/app/backend/server.mjs
+@@ -367,11 +367,35 @@
+     SIGNUP_EMAIL_CONFIRMATION: 'false', SIGNUP_DISABLED: 'false', CLICKHOUSE_ENABLED: 'false',
+     AI_ASSISTANT_ENABLED: 'false', OPEN_EXCHANGE_RATE_APP_ID: '', BIGCAPITAL_DATA_DIR: files, TMPDIR: temporary,
+   };
++  const readMigrationCount = () => command('mysql-migration-count', [...dbRoot, '-NBe',
++    'SELECT COUNT(*) FROM bigcapital_system.knex_migrations'], { env: mysqlEnv, timeout: 10_000 });
+   startupPhase = 'Applying the accounting database migrations…';
+-  const migrations = await command('bigcapital-migrations', [process.execPath, '--smol', inPayload(manifest.nest.cli), 'system:migrate:latest'],
+-    { cwd: nest, env: nestEnv, timeout: 240_000 });
+-  const applied = await command('mysql-migration-count', [...dbRoot, '-NBe',
+-    'SELECT COUNT(*) FROM bigcapital_system.knex_migrations'], { env: mysqlEnv, timeout: 10_000 });
++  let migrations;
++  let trackingMigrations = true;
++  let readingMigrationCount = false;
++  const progressTimer = setInterval(async () => {
++    if (!trackingMigrations || readingMigrationCount) return;
++    readingMigrationCount = true;
++    try {
++      const count = (await readMigrationCount()).trim();
++      if (trackingMigrations && /^\d+$/.test(count)) {
++        startupPhase = 'Applying migrations to the accounting database… ' + count + ' applied.';
++      }
++    } catch {
++      // The migration ledger is unavailable until the bootstrap creates it.
++    } finally {
++      readingMigrationCount = false;
++    }
++  }, 15_000);
++  try {
++    migrations = await command('bigcapital-migrations',
++      [process.execPath, '--smol', inPayload(manifest.nest.cli), 'system:migrate:latest'],
++      { cwd: nest, env: nestEnv, timeout: 900_000 });
++  } finally {
++    trackingMigrations = false;
++    clearInterval(progressTimer);
++  }
++  const applied = await readMigrationCount();
+   expect(/^\d+$/.test(applied.trim()), 'MySQL migration ledger did not return a count');
+   systemMigrations = Number(applied.trim());
+   console.info(JSON.stringify({ event: 'bigcapital.migrations.completed', bytes: Buffer.byteLength(migrations),
+@@ -434,5 +458,9 @@
+   }
+ }
+ 
+-export default { fetch: proxy };
+-
++Bun.serve({
++  port: Number(process.env.PORT || 3000),
++  // A rendered invoice may take longer than the default Bun socket idle window.
++  idleTimeout: 90,
++  fetch: proxy,
++});

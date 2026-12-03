@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+runtime=$(CDPATH= cd "$(dirname "$0")" && pwd)
+office="$runtime/../office/usr/lib"
+glibc="$runtime/../../mysql-runtime-libs"
+program=$1
+shift
+program_dir=$(dirname "$program")
+if [ -n "${BIGCAPITAL_NATIVE_PRELOAD:-}" ]; then
+    export LD_PRELOAD="$BIGCAPITAL_NATIVE_PRELOAD"
+fi
+exec "$glibc/ld-linux-x86-64.so.2" --inhibit-cache \
+    --library-path "$runtime/glibc-compat:$program_dir:$office/libreoffice/program:$office/x86_64-linux-gnu:$glibc" \
+    "$program" "$@"

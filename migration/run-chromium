@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+runtime=$(CDPATH= cd "$(dirname "$0")" && pwd)
+office="$runtime/../office/usr/lib"
+glibc="$runtime/../../mysql-runtime-libs"
+export LD_LIBRARY_PATH="$runtime/glibc-compat:$office/libreoffice/program:$office/x86_64-linux-gnu:$glibc"
+cd "$runtime/../chromium/chrome-linux"
+exec ./headless_shell "$@"

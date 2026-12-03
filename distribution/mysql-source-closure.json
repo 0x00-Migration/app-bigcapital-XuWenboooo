@@ -1,0 +1,469 @@
+{
+  "status": "PASS",
+  "sourceProviders": 16,
+  "sourcePackages": [
+    {
+      "package": "gcc-14",
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "suite": "noble-updates",
+      "directory": "pool/main/g/gcc-14",
+      "files": [
+        {
+          "filename": "gcc-14_14.2.0.orig.tar.gz",
+          "sha256": "768c314c11eeab56ccebb91eb42ec4a41122fa94f0d83400126401942622197b",
+          "bytes": 97158172,
+          "relativePath": "gcc-14/gcc-14_14.2.0.orig.tar.gz"
+        },
+        {
+          "filename": "gcc-14_14.2.0-4ubuntu2~24.04.1.debian.tar.xz",
+          "sha256": "cfece214c2fb790ef5f3baffb9a53e40618e7ae12d053610b251e94d77d08ade",
+          "bytes": 1950432,
+          "relativePath": "gcc-14/gcc-14_14.2.0-4ubuntu2~24.04.1.debian.tar.xz"
+        },
+        {
+          "filename": "gcc-14_14.2.0-4ubuntu2~24.04.1.dsc",
+          "sha256": "50950080874a6ec6780dd60c243e21d9cda9d736bb32bca98d16095d27cc01b5",
+          "bytes": 46930,
+          "relativePath": "gcc-14/gcc-14_14.2.0-4ubuntu2~24.04.1.dsc"
+        }
+      ]
+    },
+    {
+      "package": "glibc",
+      "version": "2.39-0ubuntu8.12",
+      "suite": "noble-updates",
+      "directory": "pool/main/g/glibc",
+      "files": [
+        {
+          "filename": "glibc_2.39.orig.tar.xz",
+          "sha256": "f77bd47cf8170c57365ae7bf86696c118adb3b120d3259c64c502d3dc1e2d926",
+          "bytes": 18520988,
+          "relativePath": "glibc/glibc_2.39.orig.tar.xz"
+        },
+        {
+          "filename": "glibc_2.39.orig.tar.xz.asc",
+          "sha256": "2cce427ef7933c17379f5514e4f0ccf8dffae5bf8c72f0f7e0bf8b8401f34be5",
+          "bytes": 833,
+          "relativePath": "glibc/glibc_2.39.orig.tar.xz.asc"
+        },
+        {
+          "filename": "glibc_2.39-0ubuntu8.12.debian.tar.xz",
+          "sha256": "cc7cf38a3060a282011e83c946b6cec1aebe9b04e21e133449abe28340a710f6",
+          "bytes": 506308,
+          "relativePath": "glibc/glibc_2.39-0ubuntu8.12.debian.tar.xz"
+        },
+        {
+          "filename": "glibc_2.39-0ubuntu8.12.dsc",
+          "sha256": "2dd63e1aef4623627bd67c1b8479baa585a68e98f27d2d4fe60d7cde57bcf7fc",
+          "bytes": 9391,
+          "relativePath": "glibc/glibc_2.39-0ubuntu8.12.dsc"
+        }
+      ]
+    },
+    {
+      "package": "icu",
+      "version": "74.2-1ubuntu3.2",
+      "suite": "noble-updates",
+      "directory": "pool/main/i/icu",
+      "files": [
+        {
+          "filename": "icu_74.2.orig.tar.gz",
+          "sha256": "5e4fb11d6a3e6b85afb55de8da8a71538f1d8fd64fce893986b37d60e5bb0091",
+          "bytes": 26618071,
+          "relativePath": "icu/icu_74.2.orig.tar.gz"
+        },
+        {
+          "filename": "icu_74.2.orig.tar.gz.asc",
+          "sha256": "1ca528b0017bae639fec7e89e3f988d0fa7def3e2436e5f7f5f9ec7dec2d9ece",
+          "bytes": 659,
+          "relativePath": "icu/icu_74.2.orig.tar.gz.asc"
+        },
+        {
+          "filename": "icu_74.2-1ubuntu3.2.debian.tar.xz",
+          "sha256": "49768b88c631f9a9375550753d853ee2e0c12f8b6f6d8cbac11dd6c83c692500",
+          "bytes": 65988,
+          "relativePath": "icu/icu_74.2-1ubuntu3.2.debian.tar.xz"
+        },
+        {
+          "filename": "icu_74.2-1ubuntu3.2.dsc",
+          "sha256": "ad3090ce7d803bcf0fd77e461c445f827ace945f9ff871d7c996b2dddd95645b",
+          "bytes": 1787,
+          "relativePath": "icu/icu_74.2-1ubuntu3.2.dsc"
+        }
+      ]
+    },
+    {
+      "package": "libaio",
+      "version": "0.3.113-6build1.1",
+      "suite": "noble-updates",
+      "directory": "pool/main/liba/libaio",
+      "files": [
+        {
+          "filename": "libaio_0.3.113.orig.tar.gz",
+          "sha256": "2c44d1c5fd0d43752287c9ae1eb9c023f04ef848ea8d4aafa46e9aedb678200b",
+          "bytes": 49980,
+          "relativePath": "libaio/libaio_0.3.113.orig.tar.gz"
+        },
+        {
+          "filename": "libaio_0.3.113-6build1.1.debian.tar.xz",
+          "sha256": "9e33ca6ce335e41bfccf329110d6d52f823f7b9d1e4d75f7df9b2895c0a55aae",
+          "bytes": 24824,
+          "relativePath": "libaio/libaio_0.3.113-6build1.1.debian.tar.xz"
+        },
+        {
+          "filename": "libaio_0.3.113-6build1.1.dsc",
+          "sha256": "8679d0334e4f82f3e4d627e40dcc7d88ad03e2e52ec8fde15af426de9874d601",
+          "bytes": 2210,
+          "relativePath": "libaio/libaio_0.3.113-6build1.1.dsc"
+        }
+      ]
+    },
+    {
+      "package": "libbsd",
+      "version": "0.12.1-1build1.1",
+      "suite": "noble-updates",
+      "directory": "pool/main/libb/libbsd",
+      "files": [
+        {
+          "filename": "libbsd_0.12.1.orig.tar.xz",
+          "sha256": "d7747f8ec1baa6ff5c096a9dd587c061233dec90da0f1aedd66d830f6db6996a",
+          "bytes": 444048,
+          "relativePath": "libbsd/libbsd_0.12.1.orig.tar.xz"
+        },
+        {
+          "filename": "libbsd_0.12.1.orig.tar.xz.asc",
+          "sha256": "04a4b66da93ea3c761e15fcedd705a969b67597d0619c3ebc5fe3cf72d477f1f",
+          "bytes": 833,
+          "relativePath": "libbsd/libbsd_0.12.1.orig.tar.xz.asc"
+        },
+        {
+          "filename": "libbsd_0.12.1-1build1.1.debian.tar.xz",
+          "sha256": "4086dc52ae53f0d7625a593c331460377868edc2a5606f4d8a341565aa94b2be",
+          "bytes": 18732,
+          "relativePath": "libbsd/libbsd_0.12.1-1build1.1.debian.tar.xz"
+        },
+        {
+          "filename": "libbsd_0.12.1-1build1.1.dsc",
+          "sha256": "a44c2a70dbb9703c342ae49525507d22795b37308302c6167d72c3cbd3e76236",
+          "bytes": 2458,
+          "relativePath": "libbsd/libbsd_0.12.1-1build1.1.dsc"
+        }
+      ]
+    },
+    {
+      "package": "libedit",
+      "version": "3.1-20230828-1build1",
+      "suite": "noble",
+      "directory": "pool/main/libe/libedit",
+      "files": [
+        {
+          "filename": "libedit_3.1-20230828-1build1.dsc",
+          "sha256": "8f0644bf36c5c07122dccfdf6025941b7d6625582562292544068f323505b4bd",
+          "bytes": 2399,
+          "relativePath": "libedit/libedit_3.1-20230828-1build1.dsc"
+        },
+        {
+          "filename": "libedit_3.1-20230828.orig.tar.gz",
+          "sha256": "4ee8182b6e569290e7d1f44f0f78dac8716b35f656b76528f699c69c98814dad",
+          "bytes": 534072,
+          "relativePath": "libedit/libedit_3.1-20230828.orig.tar.gz"
+        },
+        {
+          "filename": "libedit_3.1-20230828-1build1.debian.tar.xz",
+          "sha256": "0df7e31ff4324654caa22386b7a7d404f769838e035555507eacd6e86bcf570d",
+          "bytes": 16748,
+          "relativePath": "libedit/libedit_3.1-20230828-1build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "package": "libevent",
+      "version": "2.1.12-stable-9ubuntu2.3",
+      "suite": "noble-updates",
+      "directory": "pool/main/libe/libevent",
+      "files": [
+        {
+          "filename": "libevent_2.1.12-stable.orig.tar.gz",
+          "sha256": "92e6de1be9ec176428fd2367677e61ceffc2ee1cb119035037a27d346b0403bb",
+          "bytes": 1100847,
+          "relativePath": "libevent/libevent_2.1.12-stable.orig.tar.gz"
+        },
+        {
+          "filename": "libevent_2.1.12-stable-9ubuntu2.3.debian.tar.xz",
+          "sha256": "e1d291ceea3eab0d3319116548f86195db0358bb46973ef662c1db3e48cb8790",
+          "bytes": 26496,
+          "relativePath": "libevent/libevent_2.1.12-stable-9ubuntu2.3.debian.tar.xz"
+        },
+        {
+          "filename": "libevent_2.1.12-stable-9ubuntu2.3.dsc",
+          "sha256": "5413dad0a21d9f3d44525cc7bd4dc22051195c547ba0a6c86126a8833f5cd3a6",
+          "bytes": 2522,
+          "relativePath": "libevent/libevent_2.1.12-stable-9ubuntu2.3.dsc"
+        }
+      ]
+    },
+    {
+      "package": "libmd",
+      "version": "1.1.0-2build1.1",
+      "suite": "noble-updates",
+      "directory": "pool/main/libm/libmd",
+      "files": [
+        {
+          "filename": "libmd_1.1.0.orig.tar.xz",
+          "sha256": "1bd6aa42275313af3141c7cf2e5b964e8b1fd488025caf2f971f43b00776b332",
+          "bytes": 271228,
+          "relativePath": "libmd/libmd_1.1.0.orig.tar.xz"
+        },
+        {
+          "filename": "libmd_1.1.0.orig.tar.xz.asc",
+          "sha256": "402fd3024e43ab975733d09e661804a58ca58697194e4b15216b1217cfe1dadb",
+          "bytes": 833,
+          "relativePath": "libmd/libmd_1.1.0.orig.tar.xz.asc"
+        },
+        {
+          "filename": "libmd_1.1.0-2build1.1.debian.tar.xz",
+          "sha256": "ed337af7e336b7dbb6b246c339baa34c9e832bf614a44d06158238259df12307",
+          "bytes": 8448,
+          "relativePath": "libmd/libmd_1.1.0-2build1.1.debian.tar.xz"
+        },
+        {
+          "filename": "libmd_1.1.0-2build1.1.dsc",
+          "sha256": "11dfd22bba97a4c4ca6c09f34743ac6c72a34eb81344e3a1681c45e2d60ce239",
+          "bytes": 2391,
+          "relativePath": "libmd/libmd_1.1.0-2build1.1.dsc"
+        }
+      ]
+    },
+    {
+      "package": "libzstd",
+      "version": "1.5.5+dfsg2-2build1.1",
+      "suite": "noble-updates",
+      "directory": "pool/main/libz/libzstd",
+      "files": [
+        {
+          "filename": "libzstd_1.5.5+dfsg2.orig.tar.xz",
+          "sha256": "d7cf3c10d416fd999cb8fcf7685d9268ba7bec8eb78121fc2d0d916fa393d22b",
+          "bytes": 1784164,
+          "relativePath": "libzstd/libzstd_1.5.5+dfsg2.orig.tar.xz"
+        },
+        {
+          "filename": "libzstd_1.5.5+dfsg2-2build1.1.debian.tar.xz",
+          "sha256": "c1df6d2628b26d085259b8e7ac020eb060e4c1feca98d6103058eda5ded725bc",
+          "bytes": 21288,
+          "relativePath": "libzstd/libzstd_1.5.5+dfsg2-2build1.1.debian.tar.xz"
+        },
+        {
+          "filename": "libzstd_1.5.5+dfsg2-2build1.1.dsc",
+          "sha256": "c190a5dff9e7c5b5b1399f0d701bb2c173bc7cbdf14d5e05970f5ac066c25570",
+          "bytes": 2485,
+          "relativePath": "libzstd/libzstd_1.5.5+dfsg2-2build1.1.dsc"
+        }
+      ]
+    },
+    {
+      "package": "lz4",
+      "version": "1.9.4-1build1.1",
+      "suite": "noble-updates",
+      "directory": "pool/main/l/lz4",
+      "files": [
+        {
+          "filename": "lz4_1.9.4.orig.tar.gz",
+          "sha256": "0b0e3aa07c8c063ddf40b082bdf7e37a1562bda40a0ff5272957f3e987e0e54b",
+          "bytes": 354063,
+          "relativePath": "lz4/lz4_1.9.4.orig.tar.gz"
+        },
+        {
+          "filename": "lz4_1.9.4-1build1.1.debian.tar.xz",
+          "sha256": "9551b039576db7c87f38c3c847283877de65114cca06488accb9596a7c4f1ead",
+          "bytes": 8356,
+          "relativePath": "lz4/lz4_1.9.4-1build1.1.debian.tar.xz"
+        },
+        {
+          "filename": "lz4_1.9.4-1build1.1.dsc",
+          "sha256": "ba7b585b15d8b4c955dd68c7af5aa89901cfbb3fdb4f2607ccad51628857d669",
+          "bytes": 2061,
+          "relativePath": "lz4/lz4_1.9.4-1build1.1.dsc"
+        }
+      ]
+    },
+    {
+      "package": "mysql-8.0",
+      "version": "8.0.46-0ubuntu0.24.04.5",
+      "suite": "noble-updates",
+      "directory": "pool/main/m/mysql-8.0",
+      "files": [
+        {
+          "filename": "mysql-8.0_8.0.46.orig.tar.gz",
+          "sha256": "dff4332ee7f8f37fc0516c66763600a22a81c8192c743c477b6484206e314f2f",
+          "bytes": 492495969,
+          "relativePath": "mysql-sources/mysql-8.0_8.0.46.orig.tar.gz"
+        },
+        {
+          "filename": "mysql-8.0_8.0.46-0ubuntu0.24.04.5.debian.tar.xz",
+          "sha256": "02e2c2f87b1a10922066abd4a37a93c87e9843dc811a045ec1ef0075a9cc2a82",
+          "bytes": 344268,
+          "relativePath": "mysql-sources/mysql-8.0_8.0.46-0ubuntu0.24.04.5.debian.tar.xz"
+        },
+        {
+          "filename": "mysql-8.0_8.0.46-0ubuntu0.24.04.5.dsc",
+          "sha256": "52c83e409cfee56513d1ea850d4369b138e327c3d5189d2eae41ad11b3b9df62",
+          "bytes": 3613,
+          "relativePath": "mysql-sources/mysql-8.0_8.0.46-0ubuntu0.24.04.5.dsc"
+        }
+      ]
+    },
+    {
+      "package": "ncurses",
+      "version": "6.4+20240113-1ubuntu2.2",
+      "suite": "noble-updates",
+      "directory": "pool/main/n/ncurses",
+      "files": [
+        {
+          "filename": "ncurses_6.4+20240113.orig.tar.gz",
+          "sha256": "37a12a0f8ae2605012c9a164dd286b0cfa02b51b5055836d09eb3d597fc351b1",
+          "bytes": 3688489,
+          "relativePath": "ncurses/ncurses_6.4+20240113.orig.tar.gz"
+        },
+        {
+          "filename": "ncurses_6.4+20240113.orig.tar.gz.asc",
+          "sha256": "b70cfa4f155f61dfa7c085ad1e3f90c73132ad198764d7793a44cd7fdca51f1b",
+          "bytes": 729,
+          "relativePath": "ncurses/ncurses_6.4+20240113.orig.tar.gz.asc"
+        },
+        {
+          "filename": "ncurses_6.4+20240113-1ubuntu2.2.debian.tar.xz",
+          "sha256": "c7bbb8483d7ec358fb925a370575d8ebef63d6e455edce140de2ca7b86cf98d1",
+          "bytes": 50532,
+          "relativePath": "ncurses/ncurses_6.4+20240113-1ubuntu2.2.debian.tar.xz"
+        },
+        {
+          "filename": "ncurses_6.4+20240113-1ubuntu2.2.dsc",
+          "sha256": "a7dea4604db5c8bc113eda2c4a7353f357618a74d96e404ae98655128e2f03ec",
+          "bytes": 3942,
+          "relativePath": "ncurses/ncurses_6.4+20240113-1ubuntu2.2.dsc"
+        }
+      ]
+    },
+    {
+      "package": "numactl",
+      "version": "2.0.18-1ubuntu0.24.04.1",
+      "suite": "noble-updates",
+      "directory": "pool/main/n/numactl",
+      "files": [
+        {
+          "filename": "numactl_2.0.18.orig.tar.gz",
+          "sha256": "8cd6c13f3096e9c2293c1d732f56e2aa37a7ada1a98deed3fac7bd6da1aaaaf6",
+          "bytes": 218289,
+          "relativePath": "numactl/numactl_2.0.18.orig.tar.gz"
+        },
+        {
+          "filename": "numactl_2.0.18-1ubuntu0.24.04.1.debian.tar.xz",
+          "sha256": "4f4c6d80e15af0eba522e6d777d372b74be223405fb3100bff14baaa42578296",
+          "bytes": 7936,
+          "relativePath": "numactl/numactl_2.0.18-1ubuntu0.24.04.1.debian.tar.xz"
+        },
+        {
+          "filename": "numactl_2.0.18-1ubuntu0.24.04.1.dsc",
+          "sha256": "fde5318bd6384807136bcb1abd118cc1001954becd99b63717d3dae7a7f88b00",
+          "bytes": 2144,
+          "relativePath": "numactl/numactl_2.0.18-1ubuntu0.24.04.1.dsc"
+        }
+      ]
+    },
+    {
+      "package": "openssl",
+      "version": "3.0.13-0ubuntu3.16",
+      "suite": "noble-security",
+      "directory": "pool/main/o/openssl",
+      "files": [
+        {
+          "filename": "openssl_3.0.13.orig.tar.gz",
+          "sha256": "88525753f79d3bec27d2fa7c66aa0b92b3aa9498dafd93d7cfa4b3780cdae313",
+          "bytes": 15294843,
+          "relativePath": "openssl/openssl_3.0.13.orig.tar.gz"
+        },
+        {
+          "filename": "openssl_3.0.13-0ubuntu3.16.debian.tar.xz",
+          "sha256": "77893129922c917792dd187c2853fb36ce1c98597c442b42d8190252959b7f6c",
+          "bytes": 223332,
+          "relativePath": "openssl/openssl_3.0.13-0ubuntu3.16.debian.tar.xz"
+        },
+        {
+          "filename": "openssl_3.0.13-0ubuntu3.16.dsc",
+          "sha256": "7d1e552a6f519836c352407e521bafdda7552ec6d1ba242968c35fc0e17f47b6",
+          "bytes": 2516,
+          "relativePath": "openssl/openssl_3.0.13-0ubuntu3.16.dsc"
+        }
+      ]
+    },
+    {
+      "package": "protobuf",
+      "version": "3.21.12-8.2ubuntu0.4",
+      "suite": "noble-updates",
+      "directory": "pool/main/p/protobuf",
+      "files": [
+        {
+          "filename": "protobuf_3.21.12.orig.tar.gz",
+          "sha256": "930c2c3b5ecc6c9c12615cf5ad93f1cd6e12d0aba862b572e076259970ac3a53",
+          "bytes": 5141502,
+          "relativePath": "protobuf/protobuf_3.21.12.orig.tar.gz"
+        },
+        {
+          "filename": "protobuf_3.21.12-8.2ubuntu0.4.debian.tar.xz",
+          "sha256": "874f771ecbcfdf89e73460f5e4890e6fc1606be56f8c6a26f8a2b558ce6b8e08",
+          "bytes": 46716,
+          "relativePath": "protobuf/protobuf_3.21.12-8.2ubuntu0.4.debian.tar.xz"
+        },
+        {
+          "filename": "protobuf_3.21.12-8.2ubuntu0.4.dsc",
+          "sha256": "1ea2ac44ae3737510c780124c20aeef9e986387cbce7c9299669e58dd18b40e2",
+          "bytes": 3203,
+          "relativePath": "protobuf/protobuf_3.21.12-8.2ubuntu0.4.dsc"
+        }
+      ]
+    },
+    {
+      "package": "zlib",
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "suite": "noble-updates",
+      "directory": "pool/main/z/zlib",
+      "files": [
+        {
+          "filename": "zlib_1.3.dfsg.orig.tar.xz",
+          "sha256": "5eea0322c1c21c75cad3b607ac1c43ff5c71e014b8ac4a34300b5e2b80d02e70",
+          "bytes": 1128572,
+          "relativePath": "zlib/zlib_1.3.dfsg.orig.tar.xz"
+        },
+        {
+          "filename": "zlib_1.3.dfsg-3.1ubuntu2.3.debian.tar.xz",
+          "sha256": "ada8a0c4a1016eb8cd549f4689fd9f73b04d9c55163a318cabdfb0c3872cfe1c",
+          "bytes": 61772,
+          "relativePath": "zlib/zlib_1.3.dfsg-3.1ubuntu2.3.debian.tar.xz"
+        },
+        {
+          "filename": "zlib_1.3.dfsg-3.1ubuntu2.3.dsc",
+          "sha256": "01d8c26d0549eacbbd65bc4b51c076c407e9e429d081e4d472a13ec499ec2a3a",
+          "bytes": 3162,
+          "relativePath": "zlib/zlib_1.3.dfsg-3.1ubuntu2.3.dsc"
+        }
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "suite": "noble-updates",
+      "sha256": "3a61b0419a007708e167bab7fa840282ac4da08cc0b4fbe7b653ddc99ad9c491"
+    },
+    {
+      "suite": "noble",
+      "sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e"
+    },
+    {
+      "suite": "noble-security",
+      "sha256": "72af8310c125c882f7e40af8bb9d75f825c1ac5bf61f94bac50af6b9a332fe0e"
+    }
+  ],
+  "archive": "mysql-bundled-library-sources.tar",
+  "archiveBytes": 178862080,
+  "archiveSha256": "87fe2a438cc53b6e59362004767411bd21d92ce0053717f48b0688bf6c028bc9"
+}

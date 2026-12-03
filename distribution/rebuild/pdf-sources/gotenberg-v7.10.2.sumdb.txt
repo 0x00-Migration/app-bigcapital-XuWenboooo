@@ -1,0 +1,9 @@
+21273282
+github.com/gotenberg/gotenberg/v7 v7.10.2 h1:zfcITc2HiYV5qhEupAAOgpj1UCOXtqdDklslXmxNzdQ=
+github.com/gotenberg/gotenberg/v7 v7.10.2/go.mod h1:rVR7C35vc1xWu8tf5l4c9kjYY1GOZfBRq6RjKdaIv5U=
+
+go.sum database tree
+72687238
+k4K5kDeDH/9sOxGg2YqzvZFFqTnBalVMuTkqaWfGj9I=
+
+— sum.golang.org Az3gri6oViPfy3UHz4Tnvtl+SVL4X8tYT4NXmq/2rCouPO7twnKNHyIBfK26PGStObAJpHaLA8qo0MGV38bHy5WSQAI=

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "inputRoot": "/mnt/wsl/dopame-review-nvme-1203/assembly/bonus-22-delivery-inputs",
+  "sdk": "/mnt/wsl/dopame-review-nvme-1203/assembly/sdk-staged-1.2.3/acdev-1.2.3/bin/acdev",
+  "previousLockedItemsVerified": 43,
+  "businessSha256": "be80e87ca789de0f943c439b186fd2a3d8d0ba1afcee474e43900f75f051e94a",
+  "updatedIntegrationFiles": {
+    "desktop-line/app/backend/server.mjs": {
+      "previous": "7c8b093a81ea7e4f2c2d4204323562dcbc73aa68b10cca99f1895edd548a3e9d",
+      "current": "12e2d1a5e8b20bcc7fb6094e0e16b0b0cd7e4848fa5f132313d51fcac4e7229b"
+    },
+    "desktop-line/PACKAGE-README.md": {
+      "previous": "80a45133547646ff2b0b795079db455595fe53a71e4e71b0741593dfe69d04d8",
+      "current": "1197737cea22c5240c77badaec6632be7182c9c92d43800bd8a6be97361ebdcf"
+    }
+  },
+  "preliminaryRecipeSha256": "f6e3da521b27c0ee6cbcb431de3d9995ff0821cee07cdf9c3ae162b42e6d9c7f",
+  "completedAt": "2026-12-02T20:32:50.389926+00:00"
+}
