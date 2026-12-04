@@ -4,6 +4,7 @@
   "label": "Bigcapital",
   "icon": "office",
   "entry": "index.html",
+  "heapMb": 1024,
   "backend": {
     "entry": "backend/server.mjs"
   },

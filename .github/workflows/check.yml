@@ -42,7 +42,7 @@ jobs:
             libfontconfig1 libgstreamer-plugins-base1.0-0 libpipewire-0.3-0t64
       - name: Stage the locked official SDK
         run: |
-          python3 -B distribution/rebuild/stage-sdk.py --lock distribution/rebuild/faq-actions-44.lock.json --work "$RUNNER_TEMP/dopame-sdk"
+          python3 -B distribution/rebuild/stage-sdk.py --lock distribution/rebuild/faq-actions-45.lock.json --work "$RUNNER_TEMP/dopame-sdk"
           sdk="$RUNNER_TEMP/dopame-sdk/acdev-$ACDEV_VERSION"
           ldd "$sdk/libexec/acdev" | tee "$RUNNER_TEMP/dopame-sdk/ldd.log"
           if grep -Fq 'not found' "$RUNNER_TEMP/dopame-sdk/ldd.log"; then
@@ -64,7 +64,7 @@ jobs:
           name: package-${{ github.sha }}
           path: |
             ${{ runner.temp }}/bigcapital-rebuilt/release/bigcapital-0.1.0-dopame.1-linux-x86_64.tar.gz
-            ${{ runner.temp }}/bigcapital-rebuilt/release/corresponding-bonus-safe-table-hover.tar.gz
+            ${{ runner.temp }}/bigcapital-rebuilt/release/corresponding-faq-actions-44.tar.gz
             ${{ runner.temp }}/bigcapital-rebuilt/release/build-receipt.json
             ${{ runner.temp }}/bigcapital-rebuilt/rebuild-report.json
             ${{ runner.temp }}/bigcapital-rebuilt/logs/
