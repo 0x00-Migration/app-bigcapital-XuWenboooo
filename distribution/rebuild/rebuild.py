@@ -366,6 +366,8 @@ def build_package(work, inputs, profile, env, acdev, runtime, web, logs):
         run([sys.executable, '-B', str(HERE / 'pdf-doc-closure.py'), 'apply',
              '--overlay', str(overlay / 'overlay'), '--pdf-runtime', str(pdf)],
             work, env, logs / 'pdf-doc-closure.log')
+    if 'pdfLauncherOverride' in inputs:
+        shutil.copyfile(inputs['pdfLauncherOverride'], pdf / 'runtime/start-pdf.ts')
     check_file(native / 'redis/redis-server', {'sha256': profile['redis']['server']}, 'Redis ELF')
     check_file(native / 'redis/redis-cli', {'sha256': profile['redis']['client']}, 'Redis client ELF')
     for library, expected in profile['redis']['libraries'].items():
