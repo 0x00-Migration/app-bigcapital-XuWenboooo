@@ -1,10 +1,12 @@
-# Bigcapital 42 号候选复验
+# Bigcapital 44 号候选复验
 
 对应 Bigcapital 上游 `1194abf28bbbff2acd9350c666598681e7674f62`，许可证 AGPL-3.0。Dopame 迁移由上游补丁、应用壳与固定原生服务组成。应用保留上游账簿逻辑，发票核查使用 Dopame 系统文件选择器。41 号将随包渲染库限制在实际使用它的子进程中，Gotenberg 调用的系统 shell 继续使用来宾系统库。 [迁移补丁](patches/0001-dopame-port.patch) · [本地审核的上游对照](migration/upstream-comparison.md)
 
 40 号给较慢磁盘提供独立的 MySQL 查询就绪等待时间。应用记录真实通过探针的时间及最终失败原因。系统继续等待有进展的账务迁移，连续 6 分钟无进展时退出，最长等待 45 分钟。启动界面移除了上游的 JavaScript 兜底提示。Dopame 的 Bun 后端明确设置 PDF 请求所需的连接等待窗口。 [迁移和 PDF 连接改动](migration/desktop-startup-and-pdf.patch) · [迁移进度与启动页面修复](migration/migration-progress.patch) · [MySQL 就绪修复](migration/mysql-readiness.patch) · [PDF 渲染动态库隔离](migration/pdf-isolation.patch)
 
 42 号在仪表板的真实列表中停用了跨单元格整行悬停装饰。单元格悬停、行选择、排序、分页和实际数据保留。用同一账套登记两张真实发票，再从列表逐张打开，核对该入口。 [整行悬停适配](migration/dashboard-table-hover.patch)
+
+44 号在总管确认相同组织建账完成后，刷新上游组织查询。随后应能直接进入仪表板并调用客户动作。评测时记录仪表板实际出现，再核对返回的客户属于该组织。
 
 ## 从源码构建
 
@@ -25,6 +27,6 @@
 
 打开发票详情底部的发票核查区。核对发票、收款分录和报表；分别以开票日、收款日回放未收金额；用原票和一张另一客户同额 PDF 核对三项字段；保存封账基准，再核对实际变更。四项能力的固定上游区别和边界记录在上游对照中。
 
-官方动作声明为 `issue_invoice`、`record_payment`、`financial_statements`、`export_invoice_pdf`。用当前测试账套观察真实系统审批，并从正常界面或导出的文件读回结果。重复提交同号业务后复核交易数量。
+在干净来宾的未登录窗口，把首页 README 的五项自然语言任务分别交给系统总管。记录总管自行发现的动作、实际参数和工具回执。用开户动作返回的组织 ID 贯穿后续客户、发票、收款、两张报表和 PDF。独立核对登录组织、发票与账簿。开票或收款遇到超时时，先核对同一票号和收款号是否已经入账，再决定是否重试。 [完整动作与样例](README.md#使用总管从开户走到发票-pdf)
 
 12 月 3 日的基线来宾曾在 Wayland 用户已登录时保持 `graphical-session.target` inactive，导致系统文件选择失败。工厂保存原始系统日志及临时激活目标后的同包对照，正式验收结果按实际使用的会话记录。

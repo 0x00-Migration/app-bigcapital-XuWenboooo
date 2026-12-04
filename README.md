@@ -11,7 +11,7 @@ sh bigcapital/install.sh
 
 安装脚本核对包中文件的 SHA-256，并在 Dopame 应用菜单注册 **Bigcapital**。 此步骤支持带 `acdev install` 的 1.2.3 工具，也支持使用当前桌面账户的应用目录进行注册的 Dopame 版本。从应用菜单打开它。初次打开会依次显示本地 MySQL 初始化、服务启动和账务迁移进度。慢速存储首次建库时，启动界面会显示 MySQL 已写入的 MiB 数。建库进程连续 10 分钟没有读写进展，或总计超过 30 分钟时，会报告失败。等登录页面显示后开始使用；以后打开会复用原账簿。MySQL、Redis、Garage 和 PDF 渲染服务在本机回环地址启动。 Redis 与 MySQL 使用随包 ELF 加载器和库，Redis 数据仍写入当前账户的应用数据目录。MySQL 保留 InnoDB 持久化并限制缓存和连接池，Bun 使用低内存模式。
 
-此候选提供下列账务操作、发票核查工作台和四项官方 actions 声明。用 `SOURCE.json` 确认本版本的对应源码归档，再打开归档内的 `bigcapital-source/dopame-build/ACCEPTANCE.md` 查看扩展界面的逐项操作和验法。
+此候选提供下列账务操作、发票核查工作台和官方应用动作。用 `SOURCE.json` 确认本版本的对应源码归档，再打开归档内的 `bigcapital-source/dopame-build/ACCEPTANCE.md` 查看扩展界面的逐项操作和验法。
 
 若安装后 Dopame 的「应用」搜索没有显示 **Bigcapital**，从左上角选择 **Dopame → 注销…**，确认 **注销**，重新登录同一账号，再从「应用」搜索 **Bigcapital**。该操作会启动新的桌面会话，已经安装的包无需再安装。
 
@@ -58,7 +58,23 @@ sh bigcapital/install.sh
 
 四项核查的上游功能与候选差异可逐项对照。 [固定上游对照](migration/upstream-comparison.md)
 
-此候选声明四项动作。`issue_invoice` 开具并过账发票，`record_payment` 登记实际收款，`financial_statements` 读取资产负债表和利润表，`export_invoice_pdf` 将发票 PDF 保存到应用外。使用支持官方 actions 并能连接总管的 Dopame 运行环境，先打开 Bigcapital、登录测试组织并等待动作注册。总管要求审批时，由操作者按其提示确认本次组织、票据及写入或导出操作。导出还需本人在系统另存窗口选择位置。复核总管执行时，保留该次总管的动作和审批回执，以及账簿或导出文件的结果。
+### 使用总管从开户走到发票 PDF
+
+采用 Dopame OS 支持应用动作的桌面会话和稳定版 `acdev 1.2.3`。启动 **Bigcapital**，首次建账从未登录的桌面窗口开始。样例中的邮箱和密码均只用于一次性合成测试，业务账套的密码不要写入总管对话。评测者根据系统显示的风险操作提示审核本次测试的注册、过账、收款和导出。使用新的轮次后缀可避免客户编码、单据号码和 PDF 重名。
+
+| 核心要求 | 声明动作和输入 | 结果判据 |
+| --- | --- | --- |
+| 注册并建组织 | `register_account` 输入名字 `Test`、姓氏 `Operator`、邮箱 `bigcapital-<本轮后缀>@example.test` 和本次一次性测试密码。接着 `initialize_organization` 输入组织 `Dopame Books <后缀>`、`country=CN`、`currency=CNY`、`timezone=Asia/Shanghai`、`fiscalMonth=january`。等待期间以 `organization_status` 检查真实进度。 | 取得新账户与组织 ID。组织名一致、币种 CNY、`ready=true` 才继续写账。 |
+| 添加客户，开一张发票 | `create_customer` 用 `Dopame Customer <后缀>`、客户编码 `C-<后缀>` 和币种 `CNY`。用 `find_account` 找 **Sales of Product Income**，把返回的科目 ID 传给 `create_service`，建立编码 `S-<后缀>`、售价 100 元的服务。用实际返回的客户与服务 ID 调用 `issue_invoice`，单号 `INV-<后缀>`，开票日在收款前一天、到期日为次日，金额 100。 | 新客户存在，发票已过账。记录服务、客户、发票 ID 和单号，收款前应收 100。 |
+| 登记收款 | 用 `find_account` 找 **Petty Cash**。用上一条发票 ID 和刚读回的现金科目 ID 调用 `record_payment`，参考号 `PAY-<后缀>`，次日收款 100。 | 同票仅一笔 100 元收款，返回实付票据 ID 及应收 0。 |
+| 资产负债表和利润表里看到这笔业务 | `financial_statements` 查询开票日到收款日的权责发生制报表。 | 原测试组织的资产负债表现金 100、应收 0，利润表销售收入 100。 |
+| 导出发票 PDF | 将刚才的发票 ID 传给 `export_invoice_pdf`。动作在系统「下载」中创建新文件，名称含发票号和 ID。 | 返回文件名、大小和摘要。用应用外 PDF 阅读器核对同一票号、客户、总额 100、余额为 0，并比较 SHA-256。文件名碰撞时动作报错并保留原文件。普通桌面另存仍使用系统文件选择器。 |
+
+可直接给真实总管的任务如下。先用同一个后缀替换所有占位符，日期采用本地相邻两日。测试密码使用评测者另填的一次性合成值。
+
+> 请用 Bigcapital 声明的应用动作注册一次性测试账户 `bigcapital-<后缀>@example.test`，建立中国、CNY、Asia/Shanghai 的组织 `Dopame Books <后缀>`。建账成功后，添加 `Dopame Customer <后缀>`，创建 CNY 100 的服务，过账一张 100 元零税发票，读回应收。次日全额收至 Petty Cash，确认同票应收为 0。查询两日报表，读出现金、应收和销售收入。把同一发票导出到系统下载，报告票号、收款 ID、实际报表读数、文件名和摘要。请使用动作实际返回的 ID，不要猜测 ID，也不要回显密码。
+
+自测一个动作时，登录适用测试组织后执行 `acdev action bigcapital <动作名> '<参数 JSON>'`，分别保存 CLI 和真实总管的会话回执。用普通桌面或只读查询独立复核。若系统显示尚需人工批准，记录批准步骤和实际业务结果。
 
 ## 关窗、重启和卸载
 
