@@ -15,6 +15,8 @@ lock="$delivery/distribution/rebuild/bonus-42.lock.json"
 
 python3 -B scripts/build-inputs.py "$delivery"
 python3 -B distribution/rebuild/stage-sdk.py --lock "$lock" --work "$sdk_work"
+export ACDEV_RUNTIME="$sdk_work/acdev-1.2.3/libexec/acdev"
+ldd "$ACDEV_RUNTIME"
 "$sdk_work/acdev-1.2.3/bin/acdev" --version
 bash scripts/build-migration.sh "$delivery" "$sdk_work/acdev-1.2.3" "$build_work"
 sha256sum "$build_work/release/bigcapital-0.1.0-dopame.1-linux-x86_64.tar.gz"

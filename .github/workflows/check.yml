@@ -48,13 +48,17 @@ jobs:
           if grep -Fq 'not found' "$RUNNER_TEMP/dopame-sdk/ldd.log"; then
             exit 1
           fi
-          test "$("$sdk/bin/acdev" --version)" = "$ACDEV_VERSION"
-          "$sdk/bin/acdev" --version
+          "$sdk/libexec/acdev" --version | tee "$RUNNER_TEMP/dopame-sdk/runtime-version.log"
+          ACDEV_RUNTIME="$sdk/libexec/acdev" "$sdk/bin/acdev" --version | tee "$RUNNER_TEMP/dopame-sdk/sdk-version.log"
+          grep -Fxq "$ACDEV_VERSION" "$RUNNER_TEMP/dopame-sdk/sdk-version.log"
       - name: Check and rebuild the migration from source
+        id: rebuild
         env:
           BIGCAPITAL_COMPACT_BUILD_WORK: "1"
         run: |
-          bash scripts/build-migration.sh "$PWD" "$RUNNER_TEMP/dopame-sdk/acdev-$ACDEV_VERSION" "$RUNNER_TEMP/bigcapital-rebuilt"
+          sdk="$RUNNER_TEMP/dopame-sdk/acdev-$ACDEV_VERSION"
+          export ACDEV_RUNTIME="$sdk/libexec/acdev"
+          bash scripts/build-migration.sh "$PWD" "$sdk" "$RUNNER_TEMP/bigcapital-rebuilt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package-${{ github.sha }}
@@ -65,9 +69,22 @@ jobs:
             ${{ runner.temp }}/bigcapital-rebuilt/rebuild-report.json
             ${{ runner.temp }}/bigcapital-rebuilt/logs/
             ${{ runner.temp }}/dopame-sdk/ldd.log
+            ${{ runner.temp }}/dopame-sdk/runtime-version.log
+            ${{ runner.temp }}/dopame-sdk/sdk-version.log
             ${{ runner.temp }}/dopame-sdk/receipt.json
             ${{ runner.temp }}/verified-build-inputs.log
             ${{ runner.temp }}/verified-checkout-sha.txt
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 30
+      - name: Upload diagnostics for a failed rebuild
+        if: failure() && steps.rebuild.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: failed-rebuild-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/bigcapital-rebuilt/logs/
+            ${{ runner.temp }}/bigcapital-rebuilt/rebuild-report.json
+            ${{ runner.temp }}/bigcapital-rebuilt/release/bigcapital-0.1.0-dopame.1-linux-x86_64.tar.gz
+          if-no-files-found: ignore
+          retention-days: 7
