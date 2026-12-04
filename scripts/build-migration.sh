@@ -5,7 +5,7 @@ root=$(cd "$(dirname "$0")/.." && pwd -P)
 inputs=$(realpath "${1:?usage: build-migration.sh INPUTS ACDEV_1_2_3_ROOT NEW_WORK}")
 sdk=$(realpath "${2:?provide the verified official acdev 1.2.3 directory}")
 work=$(realpath -m "${3:?provide a new build directory}")
-lock="$root/distribution/rebuild/faq-actions-46.lock.json"
+lock="$root/distribution/rebuild/faq-actions-47.lock.json"
 if [[ ! -f $lock ]]; then
   printf '%s\n' 'The exact candidate build profile has not been sealed yet.' >&2
   exit 2

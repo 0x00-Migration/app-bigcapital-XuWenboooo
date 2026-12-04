@@ -86,7 +86,7 @@ sh bigcapital/install.sh
 
 验证设置恢复时，通过 **Preferences** 修改组织的测试税号并保存。完全退出再从应用菜单打开，先核对税号，再从 **Sales → Invoices** 打开原票，并另存新的 PDF。
 
-卸载前关闭应用，在包含 `bigcapital/` 文件夹的目录执行 `sh bigcapital/uninstall.sh`。脚本通过平台的 `--keep-data` 选项移除应用注册并保留应用数据。用同一个 Dopame 桌面账户重新安装后可继续访问原账套。应用数据在 Dopame 为该应用分配的 `ACDE_APP_DATA` 下的 `bigcapital/`，包含账本、对象与应用文件。要备份底层数据目录，请关闭应用并在服务正常停稳后备份这个子目录。
+卸载前关闭应用，在包含 `bigcapital/` 文件夹的目录执行 `sh bigcapital/uninstall.sh`。脚本通过平台的 `--keep-data` 选项移除应用注册并保留应用数据。用同一个 Dopame 桌面账户重新安装后可继续访问原账套。应用数据包含账本、对象与应用文件。应用优先使用 Dopame 分配的持久化 `ACDE_APP_DATA/bigcapital/`。在 `125313Z` 等把该变量指向临时文件系统的来宾中，应用改用仅供本应用访问的 `~/.local/share/acde/storage/app-bigcapital/bigcapital/`，并在服务启动日志记录所选位置。要备份底层数据目录，请关闭应用并在服务正常停稳后备份这个子目录。
 
 ## 上游、许可和对应源码
 
