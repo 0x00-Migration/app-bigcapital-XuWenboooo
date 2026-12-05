@@ -85,7 +85,7 @@ def main():
                       help='Drop duplicate chunks in a disposable checkout after verification')
     args = parser.parse_args()
     checkout = args.checkout.resolve(strict=True)
-    lock = checkout / 'distribution/rebuild/faq-actions-47.lock.json'
+    lock = checkout / 'distribution/rebuild/faq-actions-48.lock.json'
     entries = json.loads(lock.read_text(encoding='utf-8'))['inputs']
     source = args.stage_from.resolve(strict=True) if args.stage_from else None
     for name, entry in entries.items():
