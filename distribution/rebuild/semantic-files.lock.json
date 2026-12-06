@@ -42,8 +42,8 @@
   },
   "reference": {
     "archiveName": "bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz",
-    "archiveSha256": "2831e3389a9dba0a1f0d6e7b94fa1b3f208c85f2898475a49776a7cea354b9c6",
-    "archiveBytes": 527038444,
+    "archiveSha256": "a822d58ad2b81aaf7ef6ad6b0ebe21234fda85c2e4da876b112547b68f400d5c",
+    "archiveBytes": 527038443,
     "host": {
       "python": "3.12.3",
       "zlib": "1.3",
@@ -71,9 +71,9 @@
     },
     "recipe": {
       "file": "distribution/rebuild/semantic-files/assembly-recipe.tar.gz",
-      "bytes": 120502,
-      "sha256": "28161b16cb8eb027ce444ed8bfb44def481723d762406da170f1df8b1dd4b88c",
-      "provenance": "Locked assembly recipe with this desktop release and a longer first-Nest wait."
+      "bytes": 120498,
+      "sha256": "63dd4f659592a38cc76d740b7f4bb99e0a9e814f8cb295f913383c01e501ff7e",
+      "provenance": "Locked assembly recipe with a 45-minute first MySQL initialization limit and the same 10-minute no-I/O limit."
     },
     "native": {
       "file": "distribution/rebuild/bonus-22/native-redis-garage-licenses.tar.gz",
@@ -83,20 +83,20 @@
     },
     "viteManifest": {
       "file": "distribution/rebuild/semantic-files/vite-files.sha256",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0,
+      "sha256": "4c6844ee308e6e8e742e1533494fa13080f92ddb66e58f2075dfe2912149455f",
+      "bytes": 150242,
       "provenance": "FAQ candidate 44 real Vite build."
     },
     "packageManifest": {
       "file": "distribution/rebuild/semantic-files/candidate-contents.sha256",
       "bytes": 12697089,
-      "sha256": "8fd223d3fbcd033d0fb5abc4a050ad2a14797dbdef4d2959f1865aec63104602",
+      "sha256": "2c14827a790d4eb6dc37eb00a0107fefdf621a0f34e43eb752cfd9d8ef419e10",
       "provenance": "Pinned Gotenberg with an idle Chromium worker."
     },
     "buildReceipt": {
       "file": "distribution/rebuild/semantic-files/build-receipt.json",
       "bytes": 5893,
-      "sha256": "442e4b3f12e0e85666636cd89e52ddb1ef575459b79c13e7823689e7b9611fbd",
+      "sha256": "e9145e60db580c51e58b35f42b289f16f2640d80b39c2317136ff914b0635d9e",
       "provenance": "Complete bonus-42 cold-build evidence."
     },
     "node": {

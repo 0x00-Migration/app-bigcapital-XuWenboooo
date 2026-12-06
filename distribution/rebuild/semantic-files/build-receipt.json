@@ -1,8 +1,8 @@
 {
   "stage": "BUILT_REQUIRES_RUNTIME_VALIDATION",
   "package": "bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz",
-  "archiveSha256": "2831e3389a9dba0a1f0d6e7b94fa1b3f208c85f2898475a49776a7cea354b9c6",
-  "archiveBytes": 527038444,
+  "archiveSha256": "a822d58ad2b81aaf7ef6ad6b0ebe21234fda85c2e4da876b112547b68f400d5c",
+  "archiveBytes": 527038443,
   "versions": {
     "nest": "Bigcapital server 0.0.1 / e2d89f1936f3a060b56893caf3368fffa26883d5309f13b77ca2a86484ee9206",
     "vite": "Bigcapital webapp 0.10.2 / 133e77abb1fabdcf6b8a61ec0e096a81b39b189276c368179ac41a923bbf1c90",
@@ -46,7 +46,7 @@
   "files": {
     "files": 68975,
     "links": 3708,
-    "manifestSha256": "8fd223d3fbcd033d0fb5abc4a050ad2a14797dbdef4d2959f1865aec63104602"
+    "manifestSha256": "2c14827a790d4eb6dc37eb00a0107fefdf621a0f34e43eb752cfd9d8ef419e10"
   },
   "launch": {
     "schemaVersion": 1,
