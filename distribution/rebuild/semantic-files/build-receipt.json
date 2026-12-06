@@ -1,0 +1,125 @@
+{
+  "stage": "BUILT_REQUIRES_RUNTIME_VALIDATION",
+  "package": "bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz",
+  "archiveSha256": "5c330a681240b9069c165cfb060d31e824d258c79f969f45ddd728f0126bdc59",
+  "archiveBytes": 527038447,
+  "versions": {
+    "nest": "Bigcapital server 0.0.1 / e2d89f1936f3a060b56893caf3368fffa26883d5309f13b77ca2a86484ee9206",
+    "vite": "Bigcapital webapp 0.10.2 / 133e77abb1fabdcf6b8a61ec0e096a81b39b189276c368179ac41a923bbf1c90",
+    "mysql": "8.0.46",
+    "redis": "7.0.15",
+    "garage": "1.3.1 x86_64 musl / 0441419f7c0b372d37e533a80e08367023d30fa56a56d1db3f8a2aff27e24c92",
+    "gotenberg": "7.10.2 / 83c76a6bc2c2d6a566c4173debc86d7f20df09381c770d30386b7798fac59904",
+    "chromium": "141.0.7390.37",
+    "libreoffice": "24.2.7.2"
+  },
+  "assets": {
+    "upstreamIndexSha256": "133e77abb1fabdcf6b8a61ec0e096a81b39b189276c368179ac41a923bbf1c90",
+    "packagedIndexSha256": "4a85a1fbc7e2b6f26e8c30cbc13499071c55340a83159f974eb7af516ece2d39",
+    "localReferences": [
+      "assets/index-B8R4t54w.js",
+      "assets/index-CqaFJm0p.css",
+      "assets/index-legacy-Djwvhht1.js",
+      "assets/polyfills-legacy-BpVvsFv4.js",
+      "favicons/favicon-32.ico",
+      "manifest.json",
+      "vendor/flexboxgrid-6.3.1.min.css"
+    ]
+  },
+  "source": {
+    "upstreamCommit": "1194abf28bbbff2acd9350c666598681e7674f62",
+    "correspondingSourceFile": "corresponding-semantic-files.tar.gz",
+    "correspondingSourceSha256": "ac529a9d64ed8cbcbc9a1b2cfd071a272d2872c7c0660f24ea6e6b856878caf5"
+  },
+  "actions": [
+    "register_account",
+    "initialize_organization",
+    "organization_status",
+    "find_account",
+    "create_customer",
+    "create_service",
+    "issue_invoice",
+    "record_payment",
+    "financial_statements",
+    "export_invoice_pdf"
+  ],
+  "files": {
+    "files": 68975,
+    "links": 3708,
+    "manifestSha256": "804849d465fd614e76b04991e729e2cf50d3fd775cb947d41b65d25cb52abcc3"
+  },
+  "launch": {
+    "schemaVersion": 1,
+    "platform": "linux-x64",
+    "complete": true,
+    "versions": {
+      "nest": "Bigcapital server 0.0.1 / e2d89f1936f3a060b56893caf3368fffa26883d5309f13b77ca2a86484ee9206",
+      "vite": "Bigcapital webapp 0.10.2 / 133e77abb1fabdcf6b8a61ec0e096a81b39b189276c368179ac41a923bbf1c90",
+      "mysql": "8.0.46",
+      "redis": "7.0.15",
+      "garage": "1.3.1 x86_64 musl / 0441419f7c0b372d37e533a80e08367023d30fa56a56d1db3f8a2aff27e24c92",
+      "gotenberg": "7.10.2 / 83c76a6bc2c2d6a566c4173debc86d7f20df09381c770d30386b7798fac59904",
+      "chromium": "141.0.7390.37",
+      "libreoffice": "24.2.7.2"
+    },
+    "nest": {
+      "root": "application",
+      "cli": "application/dist/cli.js",
+      "server": "application/dist/main.js"
+    },
+    "mysql": {
+      "root": "mysql",
+      "server": "mysql/sbin/mysqld",
+      "client": "mysql/bin/mysql",
+      "libraries": "mysql-runtime-libs",
+      "loader": "mysql-runtime-libs/ld-linux-x86-64.so.2"
+    },
+    "redis": {
+      "server": "redis/redis-server",
+      "client": "redis/redis-cli",
+      "libraries": "redis/lib"
+    },
+    "garage": {
+      "server": "garage/garage"
+    },
+    "pdf": {
+      "root": "pdf",
+      "launcher": "pdf/runtime/start-pdf.ts"
+    },
+    "requiredSha256": {
+      "application/dist/cli.js": "ee545aba7691ce29b22c4e18c97bccef6fe57565f305411c2827a27b0abb0fc7",
+      "application/dist/main.js": "e2d89f1936f3a060b56893caf3368fffa26883d5309f13b77ca2a86484ee9206",
+      "mysql/sbin/mysqld": "55c8aae4bbe37a9a4e30b6a042e5ad2cf27cf79e085d12229c11dab14d79ced9",
+      "mysql/bin/mysql": "43955968bc2e51d55df80c21c02c4ab1daf0e46b1ed254a6e3485628e71f8666",
+      "redis/redis-server": "8716cd03cf5a0fcd99d0e95f9b04f7983fb134345d6e5802a7f4259af3658b6d",
+      "redis/redis-cli": "82444c26c851b840823c525959ef4fa7a87affb24c4dcafc7027f033bc431e79",
+      "garage/garage": "0441419f7c0b372d37e533a80e08367023d30fa56a56d1db3f8a2aff27e24c92",
+      "pdf/runtime/start-pdf.ts": "1181dacb45477d1160b703f350ac04dc0488aeb3472a9bee1ae86502e6e2ecd5",
+      "pdf/runtime/gotenberg-full": "83c76a6bc2c2d6a566c4173debc86d7f20df09381c770d30386b7798fac59904",
+      "pdf/chromium/chrome-linux/headless_shell": "69e5fd86fb6b1487aa64f49099e8c3906af7230a1cb999eb012805a70afa529d",
+      "pdf/office/usr/lib/libreoffice/program/soffice.bin": "b1b11b6ba2bcb3db310448834724073bb7ec1be6abee19cd3e2f3c5bbb079053",
+      "mysql-runtime-libs/ld-linux-x86-64.so.2": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f"
+    }
+  },
+  "redisLibrarySha256": {
+    "libatomic.so.1": "9d8a34468e614a71a6427dbabb0ac24eb8cb1e324dc6aa3bf95eb6f59201f000",
+    "liblzf.so.1": "db8105cdc5b50e7ea043050d4050354365f7a3e993facd2c5ee4bad1afc6b24c",
+    "libjemalloc.so.2": "567efa52ecf445d5966025e1dcfd6b927a986472d272be3742f74a4a373baf12",
+    "libsystemd.so.0": "b10be60fc80ea6910df1b253658e638bd29f3d1aeeb3798006fc66972366cb94",
+    "libssl.so.3": "a40e7b67489bbd257e432c700ff8f6a1ad796425b5eccecdc2930127fdd86624",
+    "libcrypto.so.3": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a",
+    "libstdc++.so.6": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+    "libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+    "libcap.so.2": "6ac6abc86ac891c6e13486470e26f1d939f47fda9e6b5d5508a7f5ec881adc84",
+    "libgcrypt.so.20": "6ad6d7007ee1ad8319eb18ba9a512cf09dda49396a303774c68b47477020bad4",
+    "liblz4.so.1": "40bffd0a098387368b16b992abd5f7cf43c0fa2f05cabe5a6d483719554adfda",
+    "liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+    "libzstd.so.1": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb",
+    "libgpg-error.so.0": "6cb18a007bfcb623029f4528a36b46578fea7dc34c2b505b8e6e0d99e6348cd1"
+  },
+  "packagingMetadata": {
+    "relativeNodePathWrappers": 0,
+    "prunedAt": "Thu, 01 Jan 1970 00:00:00 GMT",
+    "normalizedSdkSourceComments": 0
+  }
+}
