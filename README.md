@@ -9,7 +9,7 @@ tar -xzf bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz
 sh bigcapital/install.sh
 ```
 
-安装脚本核对包中文件的 SHA-256，并在 Dopame 应用菜单注册 **Bigcapital**。 此步骤支持带 `acdev install` 的 1.2.3 工具，也支持使用当前桌面账户的应用目录进行注册的 Dopame 版本。从应用菜单打开它。初次打开会依次显示本地 MySQL 初始化、服务启动和账务迁移进度。慢速存储首次建库时，启动界面会显示 MySQL 已写入的 MiB 数。建库进程连续 10 分钟没有读写进展，或总计超过 30 分钟时，会报告失败。等登录页面显示后开始使用；以后打开会复用原账簿。MySQL、Redis、Garage 和 PDF 渲染服务在本机回环地址启动。 Redis 与 MySQL 使用随包 ELF 加载器和库，Redis 数据仍写入当前账户的应用数据目录。MySQL 保留 InnoDB 持久化并限制缓存和连接池，Bun 使用低内存模式。
+安装脚本核对包中文件的 SHA-256，并在 Dopame 应用菜单注册 **Bigcapital**。 此步骤支持带 `acdev install` 的 1.2.3 工具，也支持使用当前桌面账户的应用目录进行注册的 Dopame 版本。从应用菜单打开它。初次打开会依次显示本地 MySQL 初始化、服务启动和账务迁移进度。慢速存储首次建库时，启动界面会显示 MySQL 已写入的 MiB 数。建库进程连续 10 分钟没有读写进展，或总计超过 45 分钟时，会报告失败。等登录页面显示后开始使用；以后打开会复用原账簿。MySQL、Redis、Garage 和 PDF 渲染服务在本机回环地址启动。 Redis 与 MySQL 使用随包 ELF 加载器和库，Redis 数据仍写入当前账户的应用数据目录。MySQL 保留 InnoDB 持久化并限制缓存和连接池，Bun 使用低内存模式。
 
 此候选提供下列账务操作、发票核查工作台和官方应用动作。用 `SOURCE.json` 确认本版本的对应源码归档，再打开归档内的 `bigcapital-source/dopame-build/ACCEPTANCE.md` 查看扩展界面的逐项操作和验法。
 

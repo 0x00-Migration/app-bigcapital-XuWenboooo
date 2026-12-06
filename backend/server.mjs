@@ -322,7 +322,7 @@ async function launch() {
     const staging = await mkdtemp(join(dbState, 'initializing-'));
     try {
       await command('mysql-initialize', [...mysqlLoader, mysqld, ...mysqlArgs, `--datadir=${staging}`, '--initialize-insecure'],
-        { cwd: dbState, env: mysqlEnv, timeout: 1_800_000, idleTimeout: 600_000 });
+        { cwd: dbState, env: mysqlEnv, timeout: 2_700_000, idleTimeout: 600_000 });
       wasStopped();
       await rename(staging, catalog);
     } finally {
