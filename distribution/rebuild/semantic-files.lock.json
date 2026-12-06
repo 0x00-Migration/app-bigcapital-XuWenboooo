@@ -42,8 +42,8 @@
   },
   "reference": {
     "archiveName": "bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz",
-    "archiveSha256": "5c330a681240b9069c165cfb060d31e824d258c79f969f45ddd728f0126bdc59",
-    "archiveBytes": 527038447,
+    "archiveSha256": "2831e3389a9dba0a1f0d6e7b94fa1b3f208c85f2898475a49776a7cea354b9c6",
+    "archiveBytes": 527038444,
     "host": {
       "python": "3.12.3",
       "zlib": "1.3",
@@ -71,8 +71,8 @@
     },
     "recipe": {
       "file": "distribution/rebuild/semantic-files/assembly-recipe.tar.gz",
-      "bytes": 120490,
-      "sha256": "be3f983820f9ac49d97a66b700364ef7d06e92fb6bcca1ef0f99e79b4bd7711c",
+      "bytes": 120502,
+      "sha256": "28161b16cb8eb027ce444ed8bfb44def481723d762406da170f1df8b1dd4b88c",
       "provenance": "Locked assembly recipe with this desktop release and a longer first-Nest wait."
     },
     "native": {
@@ -90,13 +90,13 @@
     "packageManifest": {
       "file": "distribution/rebuild/semantic-files/candidate-contents.sha256",
       "bytes": 12697089,
-      "sha256": "804849d465fd614e76b04991e729e2cf50d3fd775cb947d41b65d25cb52abcc3",
+      "sha256": "8fd223d3fbcd033d0fb5abc4a050ad2a14797dbdef4d2959f1865aec63104602",
       "provenance": "Pinned Gotenberg with an idle Chromium worker."
     },
     "buildReceipt": {
       "file": "distribution/rebuild/semantic-files/build-receipt.json",
       "bytes": 5893,
-      "sha256": "ce31d47325f25aba9867861058a991be31b9dfbd62632fa32a3f47bb6c47166b",
+      "sha256": "442e4b3f12e0e85666636cd89e52ddb1ef575459b79c13e7823689e7b9611fbd",
       "provenance": "Complete bonus-42 cold-build evidence."
     },
     "node": {
@@ -390,10 +390,10 @@
       "provenance": "Production dependency closure from the original offline build."
     },
     "pdfLauncherOverride": {
-      "file": "distribution/rebuild/faq-actions-46/start-pdf.ts",
-      "bytes": 6908,
-      "sha256": "1181dacb45477d1160b703f350ac04dc0488aeb3472a9bee1ae86502e6e2ecd5",
-      "provenance": "Early Chromium startup before loading the Nest accounting server under a 1 GiB sandbox."
+      "file": "distribution/rebuild/semantic-files/start-pdf.ts",
+      "bytes": 6959,
+      "sha256": "de07e37bd8a8b671c85831a7d45c71e86a12dccf3c245e597baebd210697d2da",
+      "provenance": "Pinned portable PDF launcher with bounded startup for slow storage."
     }
   },
   "actions": "actions.json",

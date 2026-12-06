@@ -1,8 +1,8 @@
 {
   "stage": "BUILT_REQUIRES_RUNTIME_VALIDATION",
   "package": "bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz",
-  "archiveSha256": "5c330a681240b9069c165cfb060d31e824d258c79f969f45ddd728f0126bdc59",
-  "archiveBytes": 527038447,
+  "archiveSha256": "2831e3389a9dba0a1f0d6e7b94fa1b3f208c85f2898475a49776a7cea354b9c6",
+  "archiveBytes": 527038444,
   "versions": {
     "nest": "Bigcapital server 0.0.1 / e2d89f1936f3a060b56893caf3368fffa26883d5309f13b77ca2a86484ee9206",
     "vite": "Bigcapital webapp 0.10.2 / 133e77abb1fabdcf6b8a61ec0e096a81b39b189276c368179ac41a923bbf1c90",
@@ -46,7 +46,7 @@
   "files": {
     "files": 68975,
     "links": 3708,
-    "manifestSha256": "804849d465fd614e76b04991e729e2cf50d3fd775cb947d41b65d25cb52abcc3"
+    "manifestSha256": "8fd223d3fbcd033d0fb5abc4a050ad2a14797dbdef4d2959f1865aec63104602"
   },
   "launch": {
     "schemaVersion": 1,
@@ -94,7 +94,7 @@
       "redis/redis-server": "8716cd03cf5a0fcd99d0e95f9b04f7983fb134345d6e5802a7f4259af3658b6d",
       "redis/redis-cli": "82444c26c851b840823c525959ef4fa7a87affb24c4dcafc7027f033bc431e79",
       "garage/garage": "0441419f7c0b372d37e533a80e08367023d30fa56a56d1db3f8a2aff27e24c92",
-      "pdf/runtime/start-pdf.ts": "1181dacb45477d1160b703f350ac04dc0488aeb3472a9bee1ae86502e6e2ecd5",
+      "pdf/runtime/start-pdf.ts": "de07e37bd8a8b671c85831a7d45c71e86a12dccf3c245e597baebd210697d2da",
       "pdf/runtime/gotenberg-full": "83c76a6bc2c2d6a566c4173debc86d7f20df09381c770d30386b7798fac59904",
       "pdf/chromium/chrome-linux/headless_shell": "69e5fd86fb6b1487aa64f49099e8c3906af7230a1cb999eb012805a70afa529d",
       "pdf/office/usr/lib/libreoffice/program/soffice.bin": "b1b11b6ba2bcb3db310448834724073bb7ec1be6abee19cd3e2f3c5bbb079053",
