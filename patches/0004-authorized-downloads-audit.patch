@@ -1,0 +1,150 @@
+--- a/packages/webapp/src/dopame-accounting/AuditPanel.jsx
++++ b/packages/webapp/src/dopame-accounting/AuditPanel.jsx
+@@ -2,6 +2,11 @@
+ import {useAuthOrganizationId, useAuthToken} from '@/hooks/state/authentication';
+ import {api, atDate, baseline, compare, cutoffDay, loadTrace} from './ledger.mjs';
+ import {readPdf} from './pdf.mjs';
++
++function downloads() {
++  const path = (import.meta.env.BASE_URL || '/') + 'dopame-audit/downloads.mjs';
++  return import(/* @vite-ignore */ new URL(path, location.origin).href);
++}
+ 
+ // Ask for the user's destination while the original native action or button is active.
+ export async function chooseOutput(name) {
+@@ -46,22 +51,48 @@
+ }
+ 
+ function AuditFileControl({kind, label, accept, file, onSelect, busy, run}) {
+-  if (typeof globalThis.showOpenFilePicker !== 'function') {
+-    return <label>{label} <input type="file" accept={accept} disabled={busy}
+-      onChange={event => onSelect(event.target.files[0] ?? null)}/></label>;
+-  }
++  const [files, setFiles] = useState(null);
++  const [selected, setSelected] = useState('');
++  const pdf = kind === 'pdf';
++  const extension = pdf ? '.pdf' : '.json';
++  const target = pdf ? '发票 PDF' : '先前的基准';
++
+   return <div>
+-    <AuditButton disabled={busy} data-testid={`invoice-audit-select-${kind}`} onClick={() => run(async () => {
+-      try {
+-        const [handle] = await globalThis.showOpenFilePicker();
+-        if (handle) onSelect(await handle.getFile());
+-      } catch (error) {
+-        if (error?.name !== 'AbortError') throw error;
+-      }
+-    })}>{label}</AuditButton>
+-    <output data-testid={`invoice-audit-file-${kind}`}>{file?.name ?? '未选择文件'}</output>
++    <AuditButton disabled={busy} onClick={() => run(async () => {
++      setFiles(null);
++      setSelected('');
++      setFiles(await (await downloads()).listDownloads(extension));
++    })}>{'从下载文件夹选择' + target}</AuditButton>
++    {files !== null && <>
++      {files.length ? <label>
++        {'下载文件夹中的' + target}
++        <select value={selected} disabled={busy} onChange={event => setSelected(event.target.value)}>
++          <option value="">请选择</option>
++          {files.map(name => <option key={name}>{name}</option>)}
++        </select>
++      </label> : <p role="status">{'下载文件夹中没有 ' + extension + ' 文件'}</p>}
++      {files.length > 0 && <AuditButton disabled={busy || !selected} onClick={() => run(async () => {
++        const access = await downloads();
++        onSelect(await access.readDownload(selected, (pdf ? 32 : 4) * 1024 * 1024,
++          pdf ? 'application/pdf' : 'application/json'));
++        setFiles(null);
++      })}>{'使用所选' + target}</AuditButton>}
++    </>}
++    {typeof globalThis.showOpenFilePicker === 'function'
++      ? <AuditButton disabled={busy} data-testid={'invoice-audit-select-' + kind} onClick={() => run(async () => {
++          try {
++            const [handle] = await globalThis.showOpenFilePicker();
++            if (handle) onSelect(await handle.getFile());
++          } catch (error) {
++            if (error?.name !== 'AbortError') throw error;
++          }
++        })}>{label}</AuditButton>
++      : <label>{label} <input type="file" accept={accept} disabled={busy}
++          onChange={event => onSelect(event.target.files[0] ?? null)}/></label>}
++    <output data-testid={'invoice-audit-file-' + kind}>{file?.name ?? '未选择文件'}</output>
+   </div>;
+ }
++
+ 
+ const money=(cents,currency)=>new Intl.NumberFormat(undefined,{style:'currency',currency}).format(cents/100);
+ function Table({headings, rows}) {
+@@ -162,6 +193,14 @@
+         <Table headings={['日期','收款编号','分配金额','收款后未收']} rows={history.rows.map(r=>[r.date,r.receipt,money(r.paid,trace.currency),money(r.outstanding,trace.currency)])}/></>}
+       <h4>封账基准</h4>
+       <AuditButton disabled={busy} onClick={()=>run(async()=>{
++        const fresh = await refresh();
++        const stem = (fresh.number || 'invoice').replace(/[^\p{L}\p{N}._-]/gu, '_').slice(0, 120);
++        const date = new Date().toISOString().replaceAll(':', '-');
++        const data = new TextEncoder().encode(JSON.stringify(baseline(fresh), null, 2));
++        const saved = await (await downloads()).saveDownload(stem + '-baseline-' + date + '.json', data);
++        setMessage('已保存到下载文件夹：' + saved);
++      })}>保存当前发票的基准到下载文件夹</AuditButton>
++      <AuditButton disabled={busy} onClick={()=>run(async()=>{
+         const write = await chooseOutput(trace.number+'-baseline.json');
+         const fresh = await refresh();
+         await write(new Blob([JSON.stringify(baseline(fresh),null,2)],{type:'application/json'}));
+--- /dev/null
++++ b/packages/webapp/public/dopame-audit/downloads.mjs
+@@ -0,0 +1,56 @@
++import {fs} from 'acde:fs';
++
++async function downloadsRoot(writable = false) {
++  const roots = await fs.roots();
++  const root = roots.find(item => (item.place === 'downloads' || item.source === 'downloads') &&
++    (item.mode === 'writable' || (!writable && item.mode === 'read_only')));
++  if (!root) throw new Error('请在系统文件权限中授权 Bigcapital 访问下载文件夹。');
++  return root;
++}
++
++export async function listDownloads(extension) {
++  const root = await downloadsRoot();
++  const {entries} = await fs.list(root.id);
++  return entries.filter(entry => entry.kind === 'file' && entry.name.toLowerCase().endsWith(extension))
++    .map(entry => entry.name).sort((left, right) => left.localeCompare(right));
++}
++
++function checkFilename(name) {
++  if (!name || name === '.' || name === '..' || /[\\/\u0000-\u001f\u007f]/.test(name)) {
++    throw new Error('请选择下载文件夹中的文件。');
++  }
++}
++
++export async function readDownload(name, maximumBytes, type) {
++  checkFilename(name);
++  const root = await downloadsRoot();
++  const info = await fs.stat(root.id, name);
++  if (info.kind !== 'file' || info.size > maximumBytes) {
++    throw new Error('请选择符合大小限制的普通文件。');
++  }
++  const chunks = [];
++  for (let offset = 0; offset < info.size; ) {
++    const size = Math.min(1024 * 1024, info.size - offset);
++    const {data} = await fs.readRange(root.id, name, offset, size, {ifVersion: info.version});
++    if (data.length !== size) throw new Error('文件在读取时发生变化，请重新选择。');
++    chunks.push(data);
++    offset += size;
++  }
++  return new File(chunks, name, {type, lastModified: info.modifiedMs});
++}
++
++export async function saveDownload(name, data) {
++  checkFilename(name);
++  const root = await downloadsRoot(true);
++  const {id} = await fs.openWrite(root.id, name, {create: 'new'});
++  try {
++    for (let offset = 0; offset < data.byteLength; offset += 1024 * 1024) {
++      await fs.writeChunk(id, offset, data.subarray(offset, offset + 1024 * 1024));
++    }
++    const saved = await fs.commitWrite(id);
++    return saved.name;
++  } catch (error) {
++    await fs.abortWrite(id).catch(() => {});
++    throw error;
++  }
++}

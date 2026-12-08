@@ -1,11 +1,11 @@
 {
   "stage": "BUILT_REQUIRES_RUNTIME_VALIDATION",
   "package": "bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz",
-  "archiveSha256": "a822d58ad2b81aaf7ef6ad6b0ebe21234fda85c2e4da876b112547b68f400d5c",
-  "archiveBytes": 527038443,
+  "archiveSha256": "2e96a8b6ad7f3c994934674fc5a2075060ceffaa60a3e7c3f6efa3ff5fa3821b",
+  "archiveBytes": 527042320,
   "versions": {
     "nest": "Bigcapital server 0.0.1 / e2d89f1936f3a060b56893caf3368fffa26883d5309f13b77ca2a86484ee9206",
-    "vite": "Bigcapital webapp 0.10.2 / 133e77abb1fabdcf6b8a61ec0e096a81b39b189276c368179ac41a923bbf1c90",
+    "vite": "Bigcapital webapp 0.10.2 / a632eea0c6cb41cd29a7af9273960cfe6e0f0025ffcbf11440cf224b927e434a",
     "mysql": "8.0.46",
     "redis": "7.0.15",
     "garage": "1.3.1 x86_64 musl / 0441419f7c0b372d37e533a80e08367023d30fa56a56d1db3f8a2aff27e24c92",
@@ -14,12 +14,12 @@
     "libreoffice": "24.2.7.2"
   },
   "assets": {
-    "upstreamIndexSha256": "133e77abb1fabdcf6b8a61ec0e096a81b39b189276c368179ac41a923bbf1c90",
-    "packagedIndexSha256": "4a85a1fbc7e2b6f26e8c30cbc13499071c55340a83159f974eb7af516ece2d39",
+    "upstreamIndexSha256": "a632eea0c6cb41cd29a7af9273960cfe6e0f0025ffcbf11440cf224b927e434a",
+    "packagedIndexSha256": "4944b696ff1a0ceecb09ba1f0bef2016d12ac6af310a520d4574be85d54ce368",
     "localReferences": [
-      "assets/index-B8R4t54w.js",
+      "assets/index-CpVg2OtQ.js",
       "assets/index-CqaFJm0p.css",
-      "assets/index-legacy-Djwvhht1.js",
+      "assets/index-legacy-Cb1hLWq_.js",
       "assets/polyfills-legacy-BpVvsFv4.js",
       "favicons/favicon-32.ico",
       "manifest.json",
@@ -29,7 +29,7 @@
   "source": {
     "upstreamCommit": "1194abf28bbbff2acd9350c666598681e7674f62",
     "correspondingSourceFile": "corresponding-semantic-files.tar.gz",
-    "correspondingSourceSha256": "ac529a9d64ed8cbcbc9a1b2cfd071a272d2872c7c0660f24ea6e6b856878caf5"
+    "correspondingSourceSha256": "15c0d6258bf841e1a25abe309e01b17e389abf78acf51099cf4184ecd6952356"
   },
   "actions": [
     "register_account",
@@ -44,9 +44,9 @@
     "export_invoice_pdf"
   ],
   "files": {
-    "files": 68975,
+    "files": 68976,
     "links": 3708,
-    "manifestSha256": "2c14827a790d4eb6dc37eb00a0107fefdf621a0f34e43eb752cfd9d8ef419e10"
+    "manifestSha256": "96b4d4001e5205972b5a9f9792be410b4f5301adfaa5f907a259b68511114a70"
   },
   "launch": {
     "schemaVersion": 1,
@@ -54,7 +54,7 @@
     "complete": true,
     "versions": {
       "nest": "Bigcapital server 0.0.1 / e2d89f1936f3a060b56893caf3368fffa26883d5309f13b77ca2a86484ee9206",
-      "vite": "Bigcapital webapp 0.10.2 / 133e77abb1fabdcf6b8a61ec0e096a81b39b189276c368179ac41a923bbf1c90",
+      "vite": "Bigcapital webapp 0.10.2 / a632eea0c6cb41cd29a7af9273960cfe6e0f0025ffcbf11440cf224b927e434a",
       "mysql": "8.0.46",
       "redis": "7.0.15",
       "garage": "1.3.1 x86_64 musl / 0441419f7c0b372d37e533a80e08367023d30fa56a56d1db3f8a2aff27e24c92",

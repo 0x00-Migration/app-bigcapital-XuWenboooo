@@ -42,8 +42,8 @@
   },
   "reference": {
     "archiveName": "bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz",
-    "archiveSha256": "a822d58ad2b81aaf7ef6ad6b0ebe21234fda85c2e4da876b112547b68f400d5c",
-    "archiveBytes": 527038443,
+    "archiveSha256": "2e96a8b6ad7f3c994934674fc5a2075060ceffaa60a3e7c3f6efa3ff5fa3821b",
+    "archiveBytes": 527042320,
     "host": {
       "python": "3.12.3",
       "zlib": "1.3",
@@ -64,10 +64,10 @@
       "download": "https://codeload.github.com/bigcapitalhq/bigcapital/tar.gz/1194abf28bbbff2acd9350c666598681e7674f62"
     },
     "source": {
-      "file": "distribution/rebuild/semantic-files/corresponding-pdf-image-compat.tar.gz",
-      "bytes": 10210794,
-      "sha256": "c123b36dd715f82529e3f1ecfd7474dcd6fe0b95e35ddf7180236e4eef6971be",
-      "provenance": "Frozen formal source plus the documented in-process PDF.js invoice text compatibility change."
+      "file": "distribution/rebuild/semantic-files/corresponding-default-file-compat.tar.gz",
+      "bytes": 10211627,
+      "sha256": "15c0d6258bf841e1a25abe309e01b17e389abf78acf51099cf4184ecd6952356",
+      "provenance": "Frozen source with in-process PDF.js parsing and audit controls for the authorized Downloads folder."
     },
     "recipe": {
       "file": "distribution/rebuild/semantic-files/assembly-recipe.tar.gz",
@@ -83,21 +83,21 @@
     },
     "viteManifest": {
       "file": "distribution/rebuild/semantic-files/vite-files.sha256",
-      "sha256": "4c6844ee308e6e8e742e1533494fa13080f92ddb66e58f2075dfe2912149455f",
-      "bytes": 150242,
-      "provenance": "FAQ candidate 44 real Vite build."
+      "sha256": "b10e853541466e5f04395ee31b96729176ff615cd99534fc16e2aa1ec408cb86",
+      "bytes": 150335,
+      "provenance": "From-source build of the default desktop Downloads and PDF compatibility candidate."
     },
     "packageManifest": {
       "file": "distribution/rebuild/semantic-files/candidate-contents.sha256",
-      "bytes": 12697089,
-      "sha256": "2c14827a790d4eb6dc37eb00a0107fefdf621a0f34e43eb752cfd9d8ef419e10",
-      "provenance": "Pinned Gotenberg with an idle Chromium worker."
+      "bytes": 12697186,
+      "sha256": "96b4d4001e5205972b5a9f9792be410b4f5301adfaa5f907a259b68511114a70",
+      "provenance": "From-source build of the default desktop Downloads and PDF compatibility candidate."
     },
     "buildReceipt": {
       "file": "distribution/rebuild/semantic-files/build-receipt.json",
       "bytes": 5893,
-      "sha256": "e9145e60db580c51e58b35f42b289f16f2640d80b39c2317136ff914b0635d9e",
-      "provenance": "Complete bonus-42 cold-build evidence."
+      "sha256": "679a76a1f3059457c7e9e19ed4bbdb3035d2f74ba4f50fd11ea253957b744b0e",
+      "provenance": "From-source build of the default desktop Downloads and PDF compatibility candidate."
     },
     "node": {
       "file": "distribution/rebuild/tool-cache/node-linux-x64-22.22.0.tgz",
