@@ -1,0 +1,15 @@
+--- a/packages/webapp/src/dopame-accounting/pdf.mjs
++++ b/packages/webapp/src/dopame-accounting/pdf.mjs
+@@ -50,7 +50,11 @@
+   const assets=new URL(base+'dopame-audit/',location.origin);
+   const uri=new URL('pdf.min.mjs',assets).href;
+   const pdfjs=await import(/* @vite-ignore */uri);
+-  pdfjs.GlobalWorkerOptions.workerSrc=new URL('pdf.worker.min.mjs',assets).href;
++  // Dopame's small worker isolate can exhaust its heap while loading PDF.js.
++  // Preload PDF.js's built-in in-process worker handler for invoice text extraction.
++  const workerUri=new URL('pdf.worker.min.mjs',assets).href;
++  const {WorkerMessageHandler}=await import(/* @vite-ignore */workerUri);
++  globalThis.pdfjsWorker={WorkerMessageHandler};
+   const bytes=new Uint8Array(await file.arrayBuffer());
+   const sha=await sha256Hex(bytes);
+   const task=pdfjs.getDocument({data:bytes,isEvalSupported:false,useSystemFonts:false});

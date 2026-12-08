@@ -64,10 +64,10 @@
       "download": "https://codeload.github.com/bigcapitalhq/bigcapital/tar.gz/1194abf28bbbff2acd9350c666598681e7674f62"
     },
     "source": {
-      "file": "distribution/rebuild/semantic-files/corresponding-semantic-files.tar.gz",
-      "bytes": 10210723,
-      "sha256": "ac529a9d64ed8cbcbc9a1b2cfd071a272d2872c7c0660f24ea6e6b856878caf5",
-      "provenance": "Locked Bigcapital source with named invoice PDF export and numeric invoice totals."
+      "file": "distribution/rebuild/semantic-files/corresponding-pdf-image-compat.tar.gz",
+      "bytes": 10210794,
+      "sha256": "c123b36dd715f82529e3f1ecfd7474dcd6fe0b95e35ddf7180236e4eef6971be",
+      "provenance": "Frozen formal source plus the documented in-process PDF.js invoice text compatibility change."
     },
     "recipe": {
       "file": "distribution/rebuild/semantic-files/assembly-recipe.tar.gz",
