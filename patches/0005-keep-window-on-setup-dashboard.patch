@@ -1,0 +1,33 @@
+diff --git a/packages/webapp/src/containers/Setup/SetupCongratsPage.tsx b/packages/webapp/src/containers/Setup/SetupCongratsPage.tsx
+--- a/packages/webapp/src/containers/Setup/SetupCongratsPage.tsx
++++ b/packages/webapp/src/containers/Setup/SetupCongratsPage.tsx
+@@ -2,7 +2,6 @@ import { Button, Intent } from '@blueprintjs/core';
+ import { css } from '@emotion/css';
+ import { x } from '@xstyled/emotion';
+ import * as FF from 'fp-ts/function';
+-import { useState } from 'react';
+ import { WorkflowIcon } from './WorkflowIcon';
+ import { FormattedMessage as T } from '@/components';
+ import { NS } from '@/constants/classes';
+@@ -18,12 +17,10 @@ import { useIsDarkMode } from '@/hooks/useDarkMode';
+ function SetupCongratsPageInner({
+   setOrganizationSetupCompleted,
+ }: WithOrganizationActionsProps) {
+-  const [isReloading, setIsReloading] = useState(false);
+   const isDarkMode = useIsDarkMode();
+ 
+   const handleBtnClick = () => {
+-    setIsReloading(true);
+-    window.location.reload();
++    setOrganizationSetupCompleted(false);
+   };
+ 
+   return (
+@@ -62,7 +59,6 @@ function SetupCongratsPageInner({
+           <Button
+             intent={Intent.PRIMARY}
+             type="submit"
+-            loading={isReloading}
+             onClick={handleBtnClick}
+           >
+             <T id={'setup.congrats.go_to_dashboard'} />

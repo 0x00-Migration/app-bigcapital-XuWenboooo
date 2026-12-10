@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "profile": "semantic-files",
+  "profile": "semantic-files-ces11-onboarding",
   "upstreamCommit": "1194abf28bbbff2acd9350c666598681e7674f62",
   "pnpmLockSha256": "be85e4ef3910f0a2a70f35dfebd40b62ec98d19e556530baccb6a5538945eb33",
   "sourceArchiveName": "corresponding-semantic-files.tar.gz",
@@ -42,8 +42,8 @@
   },
   "reference": {
     "archiveName": "bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz",
-    "archiveSha256": "2e96a8b6ad7f3c994934674fc5a2075060ceffaa60a3e7c3f6efa3ff5fa3821b",
-    "archiveBytes": 527042320,
+    "archiveSha256": "3df33200b6f605ff72a35002a94e88222253db4f7e3e792433f51fe0dc233705",
+    "archiveBytes": 527040219,
     "host": {
       "python": "3.12.3",
       "zlib": "1.3",
@@ -65,9 +65,9 @@
     },
     "source": {
       "file": "distribution/rebuild/semantic-files/corresponding-default-file-compat.tar.gz",
-      "bytes": 10211627,
-      "sha256": "15c0d6258bf841e1a25abe309e01b17e389abf78acf51099cf4184ecd6952356",
-      "provenance": "Frozen source with in-process PDF.js parsing and audit controls for the authorized Downloads folder."
+      "bytes": 10211604,
+      "sha256": "bc613ac51be3144c029c1686891a908d7f5aa3bd37dd1f0d55d78a81ea4a2cbf",
+      "provenance": "Exact formal source plus the local CES.11 onboarding SPA handoff fix."
     },
     "recipe": {
       "file": "distribution/rebuild/semantic-files/assembly-recipe.tar.gz",
@@ -83,20 +83,20 @@
     },
     "viteManifest": {
       "file": "distribution/rebuild/semantic-files/vite-files.sha256",
-      "sha256": "b10e853541466e5f04395ee31b96729176ff615cd99534fc16e2aa1ec408cb86",
+      "sha256": "9271fa37efb82f971c9c9a79f4408c3b4ab77cd51a63c424bacc0b45772805b9",
       "bytes": 150335,
       "provenance": "From-source build of the default desktop Downloads and PDF compatibility candidate."
     },
     "packageManifest": {
       "file": "distribution/rebuild/semantic-files/candidate-contents.sha256",
       "bytes": 12697186,
-      "sha256": "96b4d4001e5205972b5a9f9792be410b4f5301adfaa5f907a259b68511114a70",
+      "sha256": "9f32da22da81bc8dc386a99ca5d7f286b78f57aaf3cdfe949a53163951cadebb",
       "provenance": "From-source build of the default desktop Downloads and PDF compatibility candidate."
     },
     "buildReceipt": {
       "file": "distribution/rebuild/semantic-files/build-receipt.json",
       "bytes": 5893,
-      "sha256": "679a76a1f3059457c7e9e19ed4bbdb3035d2f74ba4f50fd11ea253957b744b0e",
+      "sha256": "bc75ab98ababce57eb3eb73fc4e5134cc0f698e0f27da14e5548e857df603c49",
       "provenance": "From-source build of the default desktop Downloads and PDF compatibility candidate."
     },
     "node": {

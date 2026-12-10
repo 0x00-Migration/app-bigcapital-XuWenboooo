@@ -1,11 +1,11 @@
 {
   "stage": "BUILT_REQUIRES_RUNTIME_VALIDATION",
   "package": "bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz",
-  "archiveSha256": "2e96a8b6ad7f3c994934674fc5a2075060ceffaa60a3e7c3f6efa3ff5fa3821b",
-  "archiveBytes": 527042320,
+  "archiveSha256": "3df33200b6f605ff72a35002a94e88222253db4f7e3e792433f51fe0dc233705",
+  "archiveBytes": 527040219,
   "versions": {
     "nest": "Bigcapital server 0.0.1 / e2d89f1936f3a060b56893caf3368fffa26883d5309f13b77ca2a86484ee9206",
-    "vite": "Bigcapital webapp 0.10.2 / a632eea0c6cb41cd29a7af9273960cfe6e0f0025ffcbf11440cf224b927e434a",
+    "vite": "Bigcapital webapp 0.10.2 / ee70f5dc2edea7416a738e4d5aeeb18885f274efba7657a560b9e753605f8b5c",
     "mysql": "8.0.46",
     "redis": "7.0.15",
     "garage": "1.3.1 x86_64 musl / 0441419f7c0b372d37e533a80e08367023d30fa56a56d1db3f8a2aff27e24c92",
@@ -14,12 +14,12 @@
     "libreoffice": "24.2.7.2"
   },
   "assets": {
-    "upstreamIndexSha256": "a632eea0c6cb41cd29a7af9273960cfe6e0f0025ffcbf11440cf224b927e434a",
-    "packagedIndexSha256": "4944b696ff1a0ceecb09ba1f0bef2016d12ac6af310a520d4574be85d54ce368",
+    "upstreamIndexSha256": "ee70f5dc2edea7416a738e4d5aeeb18885f274efba7657a560b9e753605f8b5c",
+    "packagedIndexSha256": "ddd8b7c343c50864c4dfe6c890ed8f8ea0f1323350359ef53497b6ff12377337",
     "localReferences": [
-      "assets/index-CpVg2OtQ.js",
       "assets/index-CqaFJm0p.css",
-      "assets/index-legacy-Cb1hLWq_.js",
+      "assets/index-legacy-B-2hg_7_.js",
+      "assets/index-rxme_-Yb.js",
       "assets/polyfills-legacy-BpVvsFv4.js",
       "favicons/favicon-32.ico",
       "manifest.json",
@@ -29,7 +29,7 @@
   "source": {
     "upstreamCommit": "1194abf28bbbff2acd9350c666598681e7674f62",
     "correspondingSourceFile": "corresponding-semantic-files.tar.gz",
-    "correspondingSourceSha256": "15c0d6258bf841e1a25abe309e01b17e389abf78acf51099cf4184ecd6952356"
+    "correspondingSourceSha256": "bc613ac51be3144c029c1686891a908d7f5aa3bd37dd1f0d55d78a81ea4a2cbf"
   },
   "actions": [
     "register_account",
@@ -46,7 +46,7 @@
   "files": {
     "files": 68976,
     "links": 3708,
-    "manifestSha256": "96b4d4001e5205972b5a9f9792be410b4f5301adfaa5f907a259b68511114a70"
+    "manifestSha256": "9f32da22da81bc8dc386a99ca5d7f286b78f57aaf3cdfe949a53163951cadebb"
   },
   "launch": {
     "schemaVersion": 1,
@@ -54,7 +54,7 @@
     "complete": true,
     "versions": {
       "nest": "Bigcapital server 0.0.1 / e2d89f1936f3a060b56893caf3368fffa26883d5309f13b77ca2a86484ee9206",
-      "vite": "Bigcapital webapp 0.10.2 / a632eea0c6cb41cd29a7af9273960cfe6e0f0025ffcbf11440cf224b927e434a",
+      "vite": "Bigcapital webapp 0.10.2 / ee70f5dc2edea7416a738e4d5aeeb18885f274efba7657a560b9e753605f8b5c",
       "mysql": "8.0.46",
       "redis": "7.0.15",
       "garage": "1.3.1 x86_64 musl / 0441419f7c0b372d37e533a80e08367023d30fa56a56d1db3f8a2aff27e24c92",
