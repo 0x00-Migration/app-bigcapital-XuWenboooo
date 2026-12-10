@@ -14,6 +14,7 @@
       "acdev-1.2.3.tar.gz": "113b023c52e14beabc30b454eb36089bdcb7a271da359e3c2fcf5061c17dd249",
       "acdevrt-x86_64-unknown-linux-gnu.tar.zst": "20b0490e03aba26afe5dd98297f0c5ccfa6d7d3e80cadd770e0647ae55812a88",
       "acdevtools-x86_64-unknown-linux-gnu.tar.zst": "1dd720c48457f8169f222c11c4a490f50984b39bf3bd38b82bd9906bf0c062c4"
-    }
+    },
+    "backupManifest": "https://dl.0x00.community/acdev/1.2.3/SHA256SUMS"
   }
 }

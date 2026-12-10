@@ -250,8 +250,8 @@
     },
     "sdkPublication": {
       "file": "distribution/rebuild/sdk-release-checksums.json",
-      "bytes": 985,
-      "sha256": "9cf7f0ee58cd89d17f405fb0f76ad4d25ed745bfa1132ff7a70d3e5d34308995",
+      "bytes": 1059,
+      "sha256": "3a9c42912b746d6bb590a78522cfe036fcae638e72e9d20e7f01a4dbfec0917b",
       "provenance": "Read-only Dopame CLI/SDK upstream publication SHA lists."
     },
     "pdfjsWorkerOrigin": {

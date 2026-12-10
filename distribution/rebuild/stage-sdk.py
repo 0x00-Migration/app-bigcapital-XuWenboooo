@@ -31,7 +31,15 @@ def main():
         location = data / filename
         record = {'download': base + filename, 'sha256': source['files'][filename]}
         if not location.exists() and not args.cache:
-            download(record, location)
+            try:
+                download(record, location)
+            except subprocess.CalledProcessError:
+                backup_manifest = source.get('backupManifest')
+                if not backup_manifest:
+                    raise
+                backup = backup_manifest.rsplit('/', 1)[0] + '/' + filename
+                print(f'Primary SDK download failed. Using the official backup for {filename}.', file=sys.stderr)
+                download({**record, 'download': backup}, location)
         check_file(location, record, f'Dopame SDK {version}')
     sdk = args.work / f'acdev-{version}'
     extract(data / cli, sdk, f'acdev-{version}')
