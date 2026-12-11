@@ -1,0 +1,404 @@
+diff --git a/packages/server/src/modules/Organization/Organization.types.ts b/packages/server/src/modules/Organization/Organization.types.ts
+--- a/packages/server/src/modules/Organization/Organization.types.ts
++++ b/packages/server/src/modules/Organization/Organization.types.ts
+@@ -64,3 +64,9 @@
+   processedOn: number;
+   jobId: string;
+ }
++
++export type OrganizationBuildPhase =
++  | 'creating_database'
++  | 'migrating'
++  | 'seeding'
++  | 'finishing';
+diff --git a/packages/server/src/modules/Organization/commands/BuildOrganization.service.ts b/packages/server/src/modules/Organization/commands/BuildOrganization.service.ts
+--- a/packages/server/src/modules/Organization/commands/BuildOrganization.service.ts
++++ b/packages/server/src/modules/Organization/commands/BuildOrganization.service.ts
+@@ -9,6 +9,7 @@
+   OrganizationBuildQueue,
+   OrganizationBuildQueueJob,
+   OrganizationBuildQueueJobPayload,
++  OrganizationBuildPhase,
+ } from '../Organization.types';
+ import { TenancyContext } from '@/modules/Tenancy/TenancyContext.service';
+ import {
+@@ -48,18 +49,25 @@
+    * @param {string} organizationId
+    * @return {Promise<void>}
+    */
+-  public async build(buildDTO: BuildOrganizationDto): Promise<void> {
++  public async build(
++    buildDTO: BuildOrganizationDto,
++    reportPhase?: (phase: OrganizationBuildPhase) => Promise<void>,
++  ): Promise<void> {
+     const tenant = await this.tenancyContext.getTenant();
+     const systemUser = await this.tenancyContext.getSystemUser();
+
+     // Throw error if the tenant is already initialized.
+     throwIfTenantInitizalized(tenant);
+
++    await reportPhase?.('creating_database');
+     await this.tenantsManager.dropDatabaseIfExists();
+     await this.tenantsManager.createDatabase();
+
++    await reportPhase?.('migrating');
+     await this.tenantsManager.migrateTenant();
++    await reportPhase?.('seeding');
+     await this.tenantsManager.seedTenant();
++    await reportPhase?.('finishing');
+
+     // Throws `onOrganizationBuild` event.
+     await this.eventPublisher.emitAsync(events.organization.build, {
+diff --git a/packages/server/src/modules/Organization/processors/OrganizationBuild.processor.ts b/packages/server/src/modules/Organization/processors/OrganizationBuild.processor.ts
+--- a/packages/server/src/modules/Organization/processors/OrganizationBuild.processor.ts
++++ b/packages/server/src/modules/Organization/processors/OrganizationBuild.processor.ts
+@@ -1,5 +1,5 @@
+ import { Processor, WorkerHost } from '@nestjs/bullmq';
+-import { Scope } from '@nestjs/common';
++import { Logger, Scope } from '@nestjs/common';
+ import { Job } from 'bullmq';
+ import { ClsService, UseCls } from 'nestjs-cls';
+ import {
+@@ -13,6 +13,8 @@
+   scope: Scope.REQUEST,
+ })
+ export class OrganizationBuildProcessor extends WorkerHost {
++  private readonly logger = new Logger(OrganizationBuildProcessor.name);
++
+   constructor(
+     private readonly organizationBuildService: BuildOrganizationService,
+     private readonly clsService: ClsService,
+@@ -31,7 +33,13 @@
+     await this.organizationBuildService.markAsBuilding(job.id!);
+
+     try {
+-      await this.organizationBuildService.build(job.data.buildDto);
++      await this.organizationBuildService.build(job.data.buildDto, async (phase) => {
++        try {
++          await job.updateProgress({ phase });
++        } catch {
++          this.logger.warn(`Could not publish organization build phase: ${phase}`);
++        }
++      });
+     } catch (e) {
+       // Unlock build status of the tenant.
+       await this.organizationBuildService.revertBuildRunJob();
+diff --git a/packages/server/src/modules/Organization/commands/GetBuildOrganizationJob.service.ts b/packages/server/src/modules/Organization/commands/GetBuildOrganizationJob.service.ts
+--- a/packages/server/src/modules/Organization/commands/GetBuildOrganizationJob.service.ts
++++ b/packages/server/src/modules/Organization/commands/GetBuildOrganizationJob.service.ts
+@@ -9,6 +9,7 @@
+ import { ERRORS } from '../Organization.constants';
+ import { UserTenant } from '@/modules/System/models/UserTenant.model';
+ import { TenantModel } from '@/modules/System/models/TenantModel';
++import { TenantDBManager } from '@/modules/TenantDBManager/TenantDBManager';
+
+ @Injectable()
+ export class GetBuildOrganizationBuildJob {
+@@ -21,34 +22,35 @@
+
+     @Inject(TenantModel.name)
+     private readonly tenantModel: typeof TenantModel,
++    private readonly tenantDBManager: TenantDBManager,
+   ) {}
+
+   /**
+-   * Determines whether the given user belongs to the organization
++   * Finds the organization if the given user belongs to the organization
+    * the build job is provisioning.
+    * @param {Job<OrganizationBuildQueueJobPayload>} job - The build job.
+    * @param {number} userId - The authenticated user id.
+-   * @returns {Promise<boolean>}
++   * @returns {Promise<TenantModel | undefined>}
+    */
+-  private async isUserAllowedToAccessJob(
++  private async findAuthorizedTenant(
+     job: Job<OrganizationBuildQueueJobPayload>,
+     userId: number,
+-  ): Promise<boolean> {
++  ): Promise<TenantModel | undefined> {
+     const organizationId = job.data?.organizationId;
+
+     if (!organizationId) {
+-      return false;
++      return undefined;
+     }
+     const tenant = await this.tenantModel.query().findOne({ organizationId });
+
+     if (!tenant) {
+-      return false;
++      return undefined;
+     }
+     const membership = await this.userTenantModel
+       .query()
+       .findOne({ userId, tenantId: tenant.id });
+
+-    return !!membership;
++    return membership ? tenant : undefined;
+   }
+
+   /**
+@@ -64,7 +66,8 @@
+
+     // Respond with 404 for jobs that don't exist or belong to organizations
+     // the authenticated user isn't a member of to avoid leaking their existence.
+-    if (!job || !(await this.isUserAllowedToAccessJob(job, userId))) {
++    const tenant = job ? await this.findAuthorizedTenant(job, userId) : undefined;
++    if (!job || !tenant) {
+       throw new ServiceError(
+         ERRORS.JOB_NOT_FOUND,
+         'Job not found',
+@@ -73,11 +76,25 @@
+       );
+     }
+     const state = await job.getState();
++    let progress = job.progress;
++    const phase = typeof progress === 'object' && progress && 'phase' in progress
++      ? progress.phase
++      : undefined;
++
++    if (
++      state === 'completed' ||
++      (state === 'active' && (phase === 'migrating' || phase === 'seeding' || phase === 'finishing'))
++    ) {
++      const appliedMigrations = await this.tenantDBManager.countAppliedMigrations(tenant);
++      if (appliedMigrations !== undefined) {
++        progress = { ...(typeof progress === 'object' ? progress : {}), appliedMigrations };
++      }
++    }
+
+     return {
+       id: job.id,
+       state,
+-      progress: job.progress,
++      progress,
+       isCompleted: state === 'completed',
+       isRunning: state === 'active',
+       isWaiting: state === 'waiting' || state === 'waiting-children',
+diff --git a/packages/server/src/modules/Organization/commands/GetBuildOrganizationJob.service.spec.ts b/packages/server/src/modules/Organization/commands/GetBuildOrganizationJob.service.spec.ts
+--- a/packages/server/src/modules/Organization/commands/GetBuildOrganizationJob.service.spec.ts
++++ b/packages/server/src/modules/Organization/commands/GetBuildOrganizationJob.service.spec.ts
+@@ -35,13 +35,15 @@
+       findOne: jest.fn().mockResolvedValue(membership),
+     })),
+   };
++  const tenantDBManager = { countAppliedMigrations: jest.fn().mockResolvedValue(42) };
+   const service = new GetBuildOrganizationBuildJob(
+     queue as any,
+     userTenantModel as any,
+     tenantModel as any,
++    tenantDBManager as any,
+   );
+
+-  return { service, queue, tenantModel, userTenantModel };
++  return { service, queue, tenantModel, userTenantModel, tenantDBManager };
+ };
+
+ describe('GetBuildOrganizationBuildJob', () => {
+@@ -61,6 +63,32 @@
+     });
+     expect(tenantModel.query).toHaveBeenCalled();
+     expect(userTenantModel.query).toHaveBeenCalled();
++  });
++
++  it('returns the actual count for an authorized migration job', async () => {
++    const { service, tenantDBManager } = createService({
++      job: makeJob({ progress: { phase: 'migrating' } }),
++    });
++
++    await expect(service.getJobDetails('123', 1)).resolves.toMatchObject({
++      progress: { phase: 'migrating', appliedMigrations: 42 },
++    });
++    expect(tenantDBManager.countAppliedMigrations).toHaveBeenCalledWith({
++      id: 10,
++      organizationId: 'org-1',
++    });
++  });
++
++  it('does not read migration progress for an unauthorized job', async () => {
++    const { service, tenantDBManager } = createService({
++      job: makeJob({ progress: { phase: 'migrating' } }),
++      membership: null,
++    });
++
++    await expect(service.getJobDetails('123', 2)).rejects.toMatchObject({
++      httpStatus: HttpStatus.NOT_FOUND,
++    });
++    expect(tenantDBManager.countAppliedMigrations).not.toHaveBeenCalled();
+   });
+
+   it('throws a not found error when the user is not a member of the organization', async () => {
+diff --git a/packages/server/src/modules/TenantDBManager/TenantDBManager.ts b/packages/server/src/modules/TenantDBManager/TenantDBManager.ts
+--- a/packages/server/src/modules/TenantDBManager/TenantDBManager.ts
++++ b/packages/server/src/modules/TenantDBManager/TenantDBManager.ts
+@@ -98,6 +98,28 @@
+   }
+
+   /**
++   * Reads committed migration records for the given tenant.
++   */
++  public async countAppliedMigrations(tenant: TenantModel): Promise<number | undefined> {
++    try {
++      const row = await this.systemKnex
++        .withSchema(this.getDatabaseName(tenant))
++        .from('knex_migrations')
++        .count<{ applied: number | string }[]>({ applied: '*' })
++        .timeout(1500)
++        .first();
++      const applied = Number(row?.applied);
++      return Number.isSafeInteger(applied) && applied >= 0 ? applied : undefined;
++    } catch (error) {
++      const code = error?.code;
++      if (code === 'ER_NO_SUCH_TABLE' || code === 'ER_BAD_DB_ERROR' || error?.name === 'KnexTimeoutError') {
++        return undefined;
++      }
++      throw error;
++    }
++  }
++
++  /**
+    * Throws error if the tenant database already exists.
+    * @return {Promise<void>}
+    */
+diff --git a/packages/webapp/src/containers/Setup/SetupInitializingForm.tsx b/packages/webapp/src/containers/Setup/SetupInitializingForm.tsx
+--- a/packages/webapp/src/containers/Setup/SetupInitializingForm.tsx
++++ b/packages/webapp/src/containers/Setup/SetupInitializingForm.tsx
+@@ -1,7 +1,8 @@
+-import { ProgressBar, Intent } from '@blueprintjs/core';
++import { Button, ProgressBar, Intent } from '@blueprintjs/core';
+ import { css } from '@emotion/css';
+ import { x } from '@xstyled/emotion';
+ import { useState, useEffect } from 'react';
++import intl from 'react-intl-universal';
+ import type { OrganizationCurrent } from '@bigcapital/sdk-ts';
+ import { FormattedMessage as T } from '@/components';
+ import { NS } from '@/constants/classes';
+@@ -31,12 +32,18 @@
+     organization as (OrganizationCurrent & { buildJobId?: string }) | undefined
+   )?.buildJobId;
+
+-  const { data: jobState, isFetching: isJobFetching } = useJob(buildJobId, {
+-    refetchInterval: 2000,
++  const job = useJob(buildJobId, {
++    refetchInterval: 4000,
+     enabled: !!buildJobId,
+   });
+-  const isRunning = Boolean(jobState?.isRunning);
+-  const isWaiting = Boolean(jobState?.isWaiting);
++  const jobState = job.data;
++  const progress = typeof jobState?.progress === 'object' && jobState.progress
++    ? jobState.progress
++    : undefined;
++  const phase = 'phase' in (progress || {}) && typeof progress?.phase === 'string' ? progress.phase : undefined;
++  const appliedMigrations = typeof progress?.appliedMigrations === 'number'
++    ? progress.appliedMigrations
++    : undefined;
+   const isFailed = Boolean(jobState?.isFailed);
+   const isCompleted = Boolean(jobState?.isCompleted);
+
+@@ -58,12 +65,21 @@
+     <x.div w="95%" mx="auto" pt="16%">
+       {isFailed ? (
+         <SetupInitializingFailed />
+-      ) : isRunning || isWaiting || isJobFetching ? (
+-        <SetupInitializingRunning />
+       ) : isCompleted ? (
+         <SetupInitializingCompleted />
+       ) : (
+-        <SetupInitializingFailed />
++        <SetupInitializingRunning
++          phase={phase}
++          waiting={Boolean(jobState?.isWaiting)}
++          appliedMigrations={appliedMigrations}
++          checkedAt={job.dataUpdatedAt}
++          unavailable={job.isError}
++          checking={job.isFetching}
++          checkProgress={() => {
++            if (buildJobId) void job.refetch();
++            else void refetch();
++          }}
++        />
+       )}
+     </x.div>
+   );
+@@ -106,8 +122,37 @@
+ /**
+  * Setup initializing running state.
+  */
+-function SetupInitializingRunning() {
++const buildPhaseLabels: Record<string, string> = {
++  creating_database: 'Creating your organization database…',
++  migrating: 'Applying migrations to your organization database…',
++  seeding: 'Adding the chart of accounts and other starting data…',
++  finishing: 'Finishing the organization setup…',
++};
++
++interface SetupInitializingRunningProps {
++  phase?: string;
++  waiting: boolean;
++  appliedMigrations?: number;
++  checkedAt: number;
++  unavailable: boolean;
++  checking: boolean;
++  checkProgress: () => void;
++}
++
++function SetupInitializingRunning({
++  phase,
++  waiting,
++  appliedMigrations,
++  checkedAt,
++  unavailable,
++  checking,
++  checkProgress,
++}: SetupInitializingRunningProps) {
+   const isDarkMode = useIsDarkMode();
++  const checkedTime = checkedAt > 0 ? new Date(checkedAt).toLocaleTimeString() : undefined;
++  const phaseLabel = waiting
++    ? 'Waiting for the setup worker to start…'
++    : (phase && buildPhaseLabels[phase]) || 'Waiting for organization setup status…';
+
+   const progressBarStyles = css`
+     .${NS}-progress-bar {
+@@ -139,15 +184,34 @@
+           mt={0}
+           mb={'14px'}
+         >
+-          <T id={'setup.initializing.title'} />
++          {intl.get('setup.initializing.organization_title').d('Setting up your organization')}
+         </x.h1>
+-        <x.p
+-          w="70%"
+-          mx="auto"
+-          color={isDarkMode ? 'rgba(255, 255, 255, 0.7)' : '#2e4266'}
+-        >
+-          <T id={'setup.initializing.description'} />
+-        </x.p>
++        <x.div role="status" aria-live="polite" aria-atomic="true">
++          <x.p>
++            {unavailable
++              ? intl.get('setup.initializing.status_unavailable').d(
++                  'Could not check progress. The page will try again automatically.',
++                )
++              : intl.get(`setup.initializing.phase.${waiting ? 'queued' : phase || 'pending'}`).d(phaseLabel)}
++          </x.p>
++          {appliedMigrations !== undefined && !unavailable && (
++            <x.p>
++              {intl.get('setup.initializing.migrations_applied', { count: appliedMigrations }).d(
++                `${appliedMigrations} ${appliedMigrations === 1 ? 'migration' : 'migrations'} applied`,
++              )}
++            </x.p>
++          )}
++        </x.div>
++        {checkedTime && (
++          <x.p>
++            {intl.get('setup.initializing.last_checked', {
++              time: checkedTime,
++            }).d(`Last checked at ${checkedTime}.`)}
++          </x.p>
++        )}
++        <Button loading={checking && !checkedAt} onClick={checkProgress}>
++          {intl.get('setup.initializing.check_progress').d('Check progress')}
++        </Button>
+       </x.div>
+     </x.div>
+   );

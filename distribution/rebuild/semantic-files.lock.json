@@ -65,9 +65,9 @@
     },
     "source": {
       "file": "distribution/rebuild/semantic-files/corresponding-default-file-compat.tar.gz",
-      "bytes": 10211604,
-      "sha256": "bc613ac51be3144c029c1686891a908d7f5aa3bd37dd1f0d55d78a81ea4a2cbf",
-      "provenance": "Exact formal source plus the local CES.11 onboarding SPA handoff fix."
+      "bytes": 10213534,
+      "sha256": "bf78258e68751f34c85d0b8683213974c2e5e1979846a72d5c0f702d0adbcb78",
+      "provenance": "Exact prior CES.11 corresponding source with the audited organization setup progress patch."
     },
     "recipe": {
       "file": "distribution/rebuild/semantic-files/assembly-recipe.tar.gz",

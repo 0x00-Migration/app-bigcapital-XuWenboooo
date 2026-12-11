@@ -349,12 +349,37 @@ def stage_runtime(tree, runtime):
         require(sha256(server / entry) == sha256(runtime / entry), f'Staged Nest result differs: {entry}')
 
 
+def synchronize_package_readme(package_readme, repository_readme):
+    headings = (
+        '## 安装和打开',
+        '### 1. 注册并建组织',
+        '## 关窗、重启和卸载',
+        '## 已知兼容性问题',
+    )
+
+    def section(text, heading):
+        pattern = rf'^{re.escape(heading)}\n.*?(?=^#{{1,{heading.index(" ")}}} |\Z)'
+        matches = list(re.finditer(pattern, text, re.MULTILINE | re.DOTALL))
+        require(len(matches) == 1, f'Expected one README section: {heading}')
+        return matches[0]
+
+    source = repository_readme.read_text(encoding='utf-8')
+    package = package_readme.read_text(encoding='utf-8')
+    for heading in headings:
+        original = section(package, heading)
+        canonical = section(source, heading).group().rstrip() + '\n\n'
+        package = package[:original.start()] + canonical + package[original.end():]
+    package_readme.write_text(package.rstrip() + '\n', encoding='utf-8')
+
+
 def build_package(work, inputs, profile, env, acdev, runtime, web, logs):
     recipe = work / 'recipe'
     native = work / 'native'
     mysql = work / 'mysql'
     pdf = work / 'pdf'
     extract(inputs['recipe'], recipe)
+    synchronize_package_readme(recipe / 'desktop-line/PACKAGE-README.md',
+                              HERE.parents[1] / 'README.md')
     extract(inputs['native'], native)
     extract(inputs['mysql'], mysql)
     extract(inputs['pdf'], pdf, profile['pdfArchiveRoot'])

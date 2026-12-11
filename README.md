@@ -9,7 +9,7 @@ tar -xzf bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz
 sh bigcapital/install.sh
 ```
 
-安装脚本核对包中文件的 SHA-256，并在 Dopame 应用菜单注册 **Bigcapital**。 此步骤支持带 `acdev install` 的 1.2.3 工具，也支持使用当前桌面账户的应用目录进行注册的 Dopame 版本。从应用菜单打开它。初次打开会依次显示本地 MySQL 初始化、服务启动和账务迁移进度。慢速存储首次建库时，启动界面会显示 MySQL 已写入的 MiB 数。建库进程连续 10 分钟没有读写进展，或总计超过 45 分钟时，会报告失败。等登录页面显示后开始使用；以后打开会复用原账簿。MySQL、Redis、Garage 和 PDF 渲染服务在本机回环地址启动。 Redis 与 MySQL 使用随包 ELF 加载器和库，Redis 数据仍写入当前账户的应用数据目录。MySQL 保留 InnoDB 持久化并限制缓存和连接池，Bun 使用低内存模式。
+安装脚本核对包内文件的 SHA-256，再用官方 `acdev install` 注册 **Bigcapital**。Dopame OS 20261209-1 使用 `acdev 1.2.3-ces.11`。安装完成后，在当前桌面会话从「应用」中搜索并打开 **Bigcapital**。仅当旧版原生 CLI 明确不支持 `install` 命令时，脚本才用该桌面账户的应用目录注册。初次打开会依次显示本地 MySQL 初始化、服务启动和账务迁移进度。慢速存储首次建库时，启动界面会显示 MySQL 已写入的 MiB 数。建库进程连续 10 分钟没有读写进展，或总计超过 45 分钟时，会报告失败。等登录页面显示后开始使用；以后打开会复用原账簿。MySQL、Redis、Garage 和 PDF 渲染服务在本机回环地址启动。 Redis 与 MySQL 使用随包 ELF 加载器和库，Redis 数据仍写入当前账户的应用数据目录。MySQL 保留 InnoDB 持久化并限制缓存和连接池，Bun 使用低内存模式。
 
 应用提供下列账务操作、发票核查工作台和官方应用动作。用 `SOURCE.json` 确认本版本的对应源码归档，再打开归档内的 `bigcapital-source/dopame-build/ACCEPTANCE.md` 查看扩展界面的逐项操作和验法。
 
@@ -30,7 +30,7 @@ Chromium 在打开应用时预热。启动页在这个阶段显示 **Starting th
 1. 在登录页点击 **Sign up**，填写 **First Name**、**Last Name**、**Email** 和 **Password**，点击 **Register**。
 2. 在 **Legal Organization Name** 填写组织名，在 **Select Business Location...** 选择 **China**，在 **Select Base Currency...** 选择 **CNY - Chinese Yuan**。
 3. 在 **Select Fiscal Year...** 选择 **January - December**。在 **Select Time Zone...** 搜索 `Shanghai`，选择 **China - Beijing (GMT+8)**。完整时间名称随系统语言显示。
-4. 点击 **Save & Continue**，等组织初始化完成。若出现 **Go to dashboard**，点击它并等待仪表板。此时可能短暂显示 Bigcapital 的服务启动进度。进入仪表板后，在侧栏核对刚创建的组织名称。
+4. 点击 **Save & Continue** 一次。等待页会定期查询实际建账任务，显示正在执行的阶段和可读取的已应用迁移数。需要立即重查时，点击 **Check progress** 并查看最后检查时间。重查只读取任务状态。组织就绪后，点击 **Go to dashboard** 并在侧栏核对组织名称。
 
 ### 2. 建客户并开具发票
 
@@ -88,7 +88,7 @@ Chromium 在打开应用时预热。启动页在这个阶段显示 **Starting th
 
 ## 关窗、重启和卸载
 
-保存当前表单后，打开左上角的组织菜单并选择 **Logout**。若桌面重新启动本地服务，窗口会显示进度并等待登录页出现。用原账户重新登录，再到 **Invoices** 核对原发票。
+保存当前表单后，打开左上角的组织菜单并选择 **Logout**。此操作退出 Bigcapital 账套。若应用重启本地服务，窗口会先显示启动进度，服务就绪后会显示登录页。用原账户重新登录，再到 **Invoices** 核对原发票。
 
 保存当前表单后可正常关闭 Bigcapital。重新打开应用或重启 Dopame 后，使用同一个桌面账户以及原来的 Bigcapital 登录账户和组织。到 **Invoices** 搜索原发票号，核对 **Paid** 和两张报表。已另存的 PDF 位于保存时选择的位置。
 
