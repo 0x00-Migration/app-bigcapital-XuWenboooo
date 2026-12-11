@@ -9,22 +9,22 @@
 ```bash
 set -euo pipefail
 delivery=$(pwd -P)
-sdk_work="$delivery/../bigcapital-acdev-1.2.3"
+sdk_work="$delivery/../bigcapital-acdev-1.2.3-ces.11"
 build_work="$delivery/../bigcapital-semantic-files-rebuilt"
 lock="$delivery/distribution/rebuild/semantic-files.lock.json"
 
 python3 -B scripts/build-inputs.py "$delivery"
 python3 -B distribution/rebuild/stage-sdk.py --lock "$lock" --work "$sdk_work"
-export ACDEV_RUNTIME="$sdk_work/acdev-1.2.3/libexec/acdev"
+export ACDEV_RUNTIME="$sdk_work/acdev-1.2.3-ces.11/libexec/acdev"
 ldd "$ACDEV_RUNTIME"
-"$sdk_work/acdev-1.2.3/bin/acdev" --version
-bash scripts/build-migration.sh "$delivery" "$sdk_work/acdev-1.2.3" "$build_work"
+"$sdk_work/acdev-1.2.3-ces.11/bin/acdev" --version
+bash scripts/build-migration.sh "$delivery" "$sdk_work/acdev-1.2.3-ces.11" "$build_work"
 sha256sum "$build_work/release/bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz"
 ```
 
-第一条 Python 命令恢复仓库中的大文件分件，并按锁核对每项长度和 SHA-256。第二条从赛方分发取得 acdev 1.2.3 官方工具并复算原件摘要。已有官方 CLI 与 Linux x86_64 运行时归档时，可为第二条命令传入 `--cache /path/to/archives`。安装包只包含运行该应用所需的内容。 [SDK 官方原件摘要](sdk-release-checksums.json)
+第一条 Python 命令恢复仓库中的大文件分件，并按锁核对每项长度和 SHA-256。第二条从赛方分发取得 acdev 1.2.3-ces.11 官方工具并复算原件摘要。已有官方 CLI 与 Linux x86_64 运行时归档时，可为第二条命令传入 `--cache /path/to/archives`。安装包只包含运行该应用所需的内容。 [SDK 官方原件摘要](sdk-release-checksums.json)
 
-构建入口使用冻结输入和离线缓存，从固定上游源码和迁移代码编译 Nest、Vite 及四个共享模块，随后执行 acdev 1.2.3 check/build。生产依赖归档保留已核对的 pnpm 依赖拓扑。五份应用编译输出由本次构建生成并放入发布树。 [构建锁](semantic-files.lock.json)
+构建入口使用冻结输入和离线缓存，从固定上游源码和迁移代码编译 Nest、Vite 及四个共享模块，随后执行 acdev 1.2.3-ces.11 check/build。生产依赖归档保留已核对的 pnpm 依赖拓扑。五份应用编译输出由本次构建生成并放入发布树。 [构建锁](semantic-files.lock.json)
 
 ## 核对结果
 

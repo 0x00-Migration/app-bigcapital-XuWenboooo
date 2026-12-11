@@ -11,6 +11,7 @@ import { startGarage } from './garage.mjs';
 const entryDirectory = fileURLToPath(new URL('.', import.meta.url));
 const here = existsSync(join(entryDirectory, 'payload', 'launch.json')) ? entryDirectory : resolve(entryDirectory, '..');
 const payload = join(here, 'payload');
+const webRoot = resolve(here, '../web');
 const dataRoot = process.env.ACDE_APP_DATA;
 const data = dataRoot && join(dataRoot, 'bigcapital');
 const loopback = '127.0.0.1';
@@ -410,7 +411,7 @@ async function launch() {
   const nestEnv = {
     ...common, ...s3,
     NODE_ENV: 'production', PORT: String(nestPort), BIGCAPITAL_BIND_HOST: loopback,
-    BASE_URL: 'http://acde.local', BIGCAPITAL_WEB_DIST: resolve(here, '../web'),
+    BASE_URL: 'http://acde.local', BIGCAPITAL_WEB_DIST: webRoot,
     APP_JWT_SECRET: keys.jwt, DB_HOST: loopback, DB_PORT: String(sqlPort),
     DB_USER: 'bigcapital', DB_PASSWORD: keys.mysql, DB_CHARSET: 'utf8mb4',
     SYSTEM_DB_NAME: 'bigcapital_system', TENANT_DB_NAME_PERFIX: 'bigcapital_tenant_',
@@ -458,6 +459,22 @@ void launch().catch(async (error) => {
 
 const hopHeaders = ['connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization', 'te',
   'trailers', 'transfer-encoding', 'upgrade'];
+const nonPageRoute = /^\/(?:__bigcapital|api|assets|favicons|public|socket(?:\.io)?|swagger(?:-json|-yaml)?|vendor)(?:\/|$)/i;
+
+function isAppDocument(request, pathname) {
+  if (!['GET', 'HEAD'].includes(request.method) || nonPageRoute.test(pathname)) return false;
+  // The mounted index is a document too. Other file requests belong to the static host or Nest.
+  if (pathname === '/app/bigcapital/index.html') return true;
+  // Password reset and payment links can carry opaque IDs in the last segment.
+  const opaqueId = /^\/(?:auth\/reset_password|payment)\/[^/]+\/?$/i.test(pathname);
+  if (/\.[^/]+\/?$/.test(pathname) && !opaqueId) return false;
+
+  const destination = request.headers.get('sec-fetch-dest');
+  if (destination && destination !== 'empty') return ['document', 'iframe', 'frame'].includes(destination);
+  const accept = request.headers.get('accept');
+  return !accept || accept.split(',').some((item) => /^(?:text\/(?:html|\*)|\*\/\*)(?:\s*;|$)/i.test(item.trim()));
+}
+
 async function proxy(request) {
   const incoming = new URL(request.url);
   if (incoming.pathname === '/__bigcapital/status' || incoming.pathname === '/api/desktop/status') {
@@ -465,6 +482,13 @@ async function proxy(request) {
       ...(state === 'starting' ? { phase: startupPhase } : {}),
       ...(bootError ? { detail: 'See the application backend log.' } : {}) },
       { status: state === 'ready' ? 200 : 503, headers: { 'cache-control': 'no-store' } });
+  }
+  // A WebView reload can arrive at a route such as /invoices while Dopame starts
+  // a new backend. Serve the same entry that waits for readiness on a cold open.
+  if (isAppDocument(request, incoming.pathname)) {
+    return new Response(request.method === 'HEAD' ? null : Bun.file(join(webRoot, 'index.html')), {
+      headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+    });
   }
   if (state !== 'ready') return new Response('Bigcapital services are not ready.', { status: 503 });
   const headers = new Headers(request.headers);

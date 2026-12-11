@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "profile": "semantic-files-ces11-onboarding",
+  "profile": "semantic-files-ces11-navigation",
   "upstreamCommit": "1194abf28bbbff2acd9350c666598681e7674f62",
   "pnpmLockSha256": "be85e4ef3910f0a2a70f35dfebd40b62ec98d19e556530baccb6a5538945eb33",
   "sourceArchiveName": "corresponding-semantic-files.tar.gz",
@@ -12,12 +12,12 @@
     "bun": "1.4.5"
   },
   "acdev": {
-    "version": "1.2.3",
-    "distribution": "https://pkgs.dopame.ai/acdev",
+    "version": "1.2.3-ces.11",
+    "distribution": "https://dl.0x00.community/ces/acdev/ces-11",
     "files": {
       "bin/acdev": "28ed83c464820cde92b3bd5f736342a6491f79fb472c96d6b3db75fae15bcf5d",
-      "lib/acdev/dist/cli.js": "1a08e4ab5bdb8d8978591caf2e7a0ccb7ab7cd3fb339fea87ad337574fc9b1b1",
-      "libexec/acdev": "b1a99546a81bacf918a8dba01eac0bae94a0b3f066363cabd2dcaaed5103834e"
+      "lib/acdev/dist/cli.js": "ac569f8ba849d5b738d58a656dcb2f2ffc7b7e05bcceddf375fa69d029bd1b25",
+      "libexec/acdev": "a76f2d79607ef159785cbba6a9b2b4356c33bb5505b7b9181d53435aaebc24f9"
     }
   },
   "redis": {
@@ -71,9 +71,9 @@
     },
     "recipe": {
       "file": "distribution/rebuild/semantic-files/assembly-recipe.tar.gz",
-      "bytes": 120498,
-      "sha256": "63dd4f659592a38cc76d740b7f4bb99e0a9e814f8cb295f913383c01e501ff7e",
-      "provenance": "Locked assembly recipe with a 45-minute first MySQL initialization limit and the same 10-minute no-I/O limit."
+      "bytes": 120714,
+      "sha256": "fd62b645014c38f5056628359871ac3460b0cb4c82910dc66adbdc874cfcae0b",
+      "provenance": "Locked assembly recipe with the CES.11 WebView document reload fix."
     },
     "native": {
       "file": "distribution/rebuild/bonus-22/native-redis-garage-licenses.tar.gz",
@@ -250,8 +250,8 @@
     },
     "sdkPublication": {
       "file": "distribution/rebuild/sdk-release-checksums.json",
-      "bytes": 1059,
-      "sha256": "3a9c42912b746d6bb590a78522cfe036fcae638e72e9d20e7f01a4dbfec0917b",
+      "bytes": 1406,
+      "sha256": "b5b1ec1e2ab1af96e35737342a69695ec01814d6857a39a218d3694c127203db",
       "provenance": "Read-only Dopame CLI/SDK upstream publication SHA lists."
     },
     "pdfjsWorkerOrigin": {

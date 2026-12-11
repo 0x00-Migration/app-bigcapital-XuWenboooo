@@ -16,5 +16,12 @@
       "acdevtools-x86_64-unknown-linux-gnu.tar.zst": "1dd720c48457f8169f222c11c4a490f50984b39bf3bd38b82bd9906bf0c062c4"
     },
     "backupManifest": "https://dl.0x00.community/acdev/1.2.3/SHA256SUMS"
+  },
+  "1.2.3-ces.11": {
+    "upstreamManifest": "https://dl.0x00.community/ces/acdev/ces-11/SHA256SUMS",
+    "files": {
+      "acdev-1.2.3-ces.11.tar.gz": "083df1238ed6107170ddaadd102c6d372e04c234d4682e3715339f6373008442",
+      "acdevrt-x86_64-unknown-linux-gnu.tar.zst": "262e66029f655554a75e802e8af835e9e4037a65016f23978fec7db7b60e15f5"
+    }
   }
 }

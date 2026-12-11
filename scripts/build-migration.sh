@@ -2,8 +2,8 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd -P)
-inputs=$(realpath "${1:?usage: build-migration.sh INPUTS ACDEV_1_2_3_ROOT NEW_WORK}")
-sdk=$(realpath "${2:?provide the verified official acdev 1.2.3 directory}")
+inputs=$(realpath "${1:?usage: build-migration.sh INPUTS ACDEV_CES11_ROOT NEW_WORK}")
+sdk=$(realpath "${2:?provide the verified official acdev 1.2.3-ces.11 directory}")
 work=$(realpath -m "${3:?provide a new build directory}")
 lock="$root/distribution/rebuild/semantic-files.lock.json"
 if [[ ! -f $lock ]]; then
