@@ -43,7 +43,7 @@ Chromium 在打开应用时预热。启动页在这个阶段显示 **Starting th
 
 ### 3. 登记收款
 
-打开上一步的发票，点击 **Add Payment**。在 **Select Account** 搜索并选择 **Petty Cash**，填写收款金额 `100`，收款日期用今天，可另填便于查账的收款参考号。点击 **Make Payment**。核对同号发票显示 **Paid**，**Due amount** 为 `0.00`，**Payment amount** 为 `100.00`。
+打开上一步的发票，点击 **Add Payment**。在 **Select Account** 搜索并选择 **Petty Cash**，填写收款金额 `100`，收款日期用今天，可另填界面上的参考号，便于查账。参考号和收款单号是两个字段。点击 **Make Payment**。核对同号发票显示 **Paid**，**Due amount** 为 `0.00`，**Payment amount** 为 `100.00`。
 
 ### 4. 用两张报表核对同一笔账
 
@@ -76,7 +76,7 @@ Chromium 在打开应用时预热。启动页在这个阶段显示 **Starting th
 | --- | --- | --- |
 | 注册并建组织 | `register_account` 输入名字 `Test`、姓氏 `Operator`、邮箱 `bigcapital-<本轮后缀>@example.test` 和本次一次性测试密码。接着 `initialize_organization` 输入组织 `Dopame Books <后缀>`、`country=CN`、`currency=CNY`、`timezone=Asia/Shanghai`、`fiscalMonth=january`。等待期间以 `organization_status` 检查真实进度。 | 取得新账户与组织 ID。组织名一致、币种 CNY、`ready=true` 才继续写账。 |
 | 添加客户，开一张发票 | `create_customer` 用 `Dopame Customer <后缀>`、客户编码 `C-<后缀>` 和币种 `CNY`。用 `find_account` 找 **Sales of Product Income**，把返回的科目 ID 传给 `create_service`，建立编码 `S-<后缀>`、售价 100 元的服务。用实际返回的客户与服务 ID 调用 `issue_invoice`，单号 `INV-<后缀>`，开票日在收款前一天、到期日为次日，金额 100。 | 新客户存在，发票已过账。记录服务、客户、发票 ID 和单号，收款前应收 100。 |
-| 登记收款 | 用 `find_account` 找 **Petty Cash**。用上一条发票 ID 和刚读回的现金科目 ID 调用 `record_payment`，参考号 `PAY-<后缀>`，次日收款 100。 | 同票仅一笔 100 元收款，返回实付票据 ID 及应收 0。 |
+| 登记收款 | 用 `find_account` 找 **Petty Cash**。用上一条发票 ID 和刚读回的现金科目 ID 调用 `record_payment`，传入 `receipt=PAY-<后缀>` 作为收款单号，次日收款 100。 | 同票仅一笔 100 元收款，返回实付票据 ID 及应收 0。 |
 | 资产负债表和利润表里看到这笔业务 | `financial_statements` 查询开票日到收款日的权责发生制报表。 | 原测试组织的资产负债表现金 100、应收 0，利润表销售收入 100。 |
 | 导出发票 PDF | 将刚才的发票 ID 传给 `export_invoice_pdf`。动作在系统「下载」中创建新文件，名称含发票号和 ID。 | 返回文件名、大小和摘要。用应用外 PDF 阅读器核对同一票号、客户、总额 100、余额为 0，并比较 SHA-256。文件名碰撞时动作报错并保留原文件。 |
 
