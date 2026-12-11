@@ -42,8 +42,8 @@
   },
   "reference": {
     "archiveName": "bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz",
-    "archiveSha256": "03d75042c0be093f109d8f96f7e0d573ed3a67add2d9b8caf47b05b66fccc499",
-    "archiveBytes": 527044352,
+    "archiveSha256": "c34e3f3280793b723fa872893a75b167a357c3abdf23d2b03e8a2091d7fd3d67",
+    "archiveBytes": 527059008,
     "host": {
       "python": "3.12.3",
       "zlib": "1.3",
@@ -83,14 +83,14 @@
     },
     "viteManifest": {
       "file": "distribution/rebuild/semantic-files/vite-files.sha256",
-      "sha256": "9271fa37efb82f971c9c9a79f4408c3b4ab77cd51a63c424bacc0b45772805b9",
+      "sha256": "920415e17f06241c90eaa5bf8eee66349962b01a6272327e813d92e891e4a0e5",
       "bytes": 150335,
-      "provenance": "From-source build of the default desktop Downloads and PDF compatibility candidate."
+      "provenance": "Vite output of the same checked CES.11 organization progress candidate."
     },
     "packageManifest": {
       "file": "distribution/rebuild/semantic-files/candidate-contents.sha256",
       "bytes": 12697186,
-      "sha256": "f61da8aae01bc2b6b6003d4c4419d0a834c1937bb7da3430504bf939bfadd812",
+      "sha256": "fd81be81f0b8d90e96984c2ad16df0d75bc781ff797401ea22d54aeba406b697",
       "provenance": "From-source build of the default desktop Downloads and PDF compatibility candidate."
     },
     "buildReceipt": {
