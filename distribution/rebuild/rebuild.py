@@ -350,27 +350,11 @@ def stage_runtime(tree, runtime):
 
 
 def synchronize_package_readme(package_readme, repository_readme):
-    headings = (
-        '## 安装和打开',
-        '### 1. 注册并建组织',
-        '## 关窗、重启和卸载',
-        '## 已知兼容性问题',
-    )
-
-    def section(text, heading):
-        pattern = rf'^{re.escape(heading)}\n.*?(?=^#{{1,{heading.index(" ")}}} |\Z)'
-        matches = list(re.finditer(pattern, text, re.MULTILINE | re.DOTALL))
-        require(len(matches) == 1, f'Expected one README section: {heading}')
-        return matches[0]
-
     source = repository_readme.read_text(encoding='utf-8')
-    package = package_readme.read_text(encoding='utf-8')
-    for heading in headings:
-        original = section(package, heading)
-        canonical = section(source, heading).group().rstrip() + '\n\n'
-        package = package[:original.start()] + canonical + package[original.end():]
-    package_readme.write_text(package.rstrip() + '\n', encoding='utf-8')
-
+    heading = '\n## 源码重建与独立验收\n'
+    require(source.count(heading) == 1, 'README must have one source-only appendix.')
+    public_guide, _, _ = source.partition(heading)
+    package_readme.write_text(public_guide.rstrip() + '\n', encoding='utf-8')
 
 def build_package(work, inputs, profile, env, acdev, runtime, web, logs):
     recipe = work / 'recipe'
@@ -528,7 +512,10 @@ def compare_files(expected, actual):
 def compare(work, profile, inputs, runtime, web, release, versions):
     expected = profile['reference']
     nest = compare_files(expected['nest'], {name: sha256(runtime / name) for name in SERVER_ENTRY})
-    vite = compare_files(load_manifest(inputs['viteManifest']), files_manifest(web))
+    web_files = files_manifest(web)
+    (work / 'logs/vite-output.sha256').write_text(
+        ''.join(f'{digest}  {name}\n' for name, digest in web_files.items()), encoding='utf-8')
+    vite = compare_files(load_manifest(inputs['viteManifest']), web_files)
     package = release / expected['archiveName']
     digest = sha256(package)
     archive_equal = digest == expected['archiveSha256']
