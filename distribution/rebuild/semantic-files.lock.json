@@ -42,8 +42,8 @@
   },
   "reference": {
     "archiveName": "bigcapital-0.1.0-dopame.2-linux-x86_64.tar.gz",
-    "archiveSha256": "3df33200b6f605ff72a35002a94e88222253db4f7e3e792433f51fe0dc233705",
-    "archiveBytes": 527040219,
+    "archiveSha256": "03d75042c0be093f109d8f96f7e0d573ed3a67add2d9b8caf47b05b66fccc499",
+    "archiveBytes": 527044352,
     "host": {
       "python": "3.12.3",
       "zlib": "1.3",
@@ -90,7 +90,7 @@
     "packageManifest": {
       "file": "distribution/rebuild/semantic-files/candidate-contents.sha256",
       "bytes": 12697186,
-      "sha256": "9f32da22da81bc8dc386a99ca5d7f286b78f57aaf3cdfe949a53163951cadebb",
+      "sha256": "f61da8aae01bc2b6b6003d4c4419d0a834c1937bb7da3430504bf939bfadd812",
       "provenance": "From-source build of the default desktop Downloads and PDF compatibility candidate."
     },
     "buildReceipt": {
