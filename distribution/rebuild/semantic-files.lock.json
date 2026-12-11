@@ -71,9 +71,9 @@
     },
     "recipe": {
       "file": "distribution/rebuild/semantic-files/assembly-recipe.tar.gz",
-      "bytes": 120714,
-      "sha256": "fd62b645014c38f5056628359871ac3460b0cb4c82910dc66adbdc874cfcae0b",
-      "provenance": "Locked assembly recipe with the CES.11 WebView document reload fix."
+      "bytes": 120821,
+      "sha256": "cbe87e2ae8f162443789e78c09ab18731aedbc37e5a5b1af782e2392632c0a57",
+      "provenance": "Locked assembly recipe with the CES.11 WebView document reload fix and matching package instructions."
     },
     "native": {
       "file": "distribution/rebuild/bonus-22/native-redis-garage-licenses.tar.gz",
